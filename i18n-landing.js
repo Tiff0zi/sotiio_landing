@@ -106,12 +106,45 @@
   }
 
   function exposeHelper(items, langName) {
+    // Map demo data keeps stable internal labels. Only its visible text is
+    // translated, so language never changes the identity of a node or relation.
+    const normalize = value => String(value).replace(/\s+/g, " ").trim();
+    const textDictionary = new Map();
+    for (const item of items) {
+      if (!item.key?.startsWith("landing.content.")) continue;
+      const ru = item.text?.find(row => row.lang === "Russian")?.value;
+      const value = item.text?.find(row => row.lang === langName)?.value;
+      if (ru && value) textDictionary.set(normalize(ru), value);
+    }
+    const text = value => textDictionary.get(normalize(value)) || value;
+    function translate(root) {
+      if (!root || langName === "Russian") return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement?.closest("script,style,noscript")) continue;
+        const raw = node.nodeValue;
+        const key = normalize(raw);
+        if (textDictionary.has(key)) {
+          node.nodeValue = raw.replace(/\S[\s\S]*\S|\S/, textDictionary.get(key));
+        }
+      }
+      const elements = [...(root.querySelectorAll?.("[aria-label],[placeholder],[title],[alt]") || [])];
+      if (root.nodeType === 1) elements.unshift(root);
+      for (const element of elements) {
+        for (const name of ["aria-label", "placeholder", "title", "alt"]) {
+          const value = element.getAttribute(name);
+          if (value) element.setAttribute(name, text(value));
+        }
+      }
+    }
     window.SotiioLandingI18n = {
       lang: langName,
       t(key, fallback) {
-        const value = getValueByKey(items, key, langName);
-        return value || fallback || "";
-      }
+        return getValueByKey(items, key, langName) || fallback || "";
+      },
+      text,
+      translate
     };
   }
 
@@ -129,6 +162,9 @@
     applyTextContent(dict);
     applyAttributes(dict);
     applyDocumentMeta(dict, langName);
+    window.SotiioLandingI18n.translate(document.body);
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.content = window.SotiioLandingI18n.text(description.content);
   }
 
   if (document.readyState === "loading") {
