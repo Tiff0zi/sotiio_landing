@@ -25,8 +25,11 @@
     return slug;
   }
 
+  // Shared with the landing auth UI: one hostname rule for both entry points.
+  window.SotiioSpace = Object.freeze({ slug: getSpaceSlug() });
+
   function initializeSpaceLogin() {
-    const spaceSlug = getSpaceSlug();
+    const spaceSlug = window.SotiioSpace.slug;
     if (!spaceSlug) return;
 
     const i18n = window.SotiioLandingI18n;
@@ -380,6 +383,14 @@
       status.textContent = "";
       submitButton.disabled = true;
       submitButton.textContent = t("landing.spaces.submitting", "Signing in…");
+    });
+
+    // A native form navigation can be restored from Safari's back/forward cache.
+    window.addEventListener("pageshow", (event) => {
+      if (!event.persisted) return;
+      passwordInput.value = "";
+      submitButton.disabled = false;
+      submitButton.textContent = t("landing.spaces.submit", "Sign in");
     });
 
     const authError = new URLSearchParams(window.location.search).get("auth_error");
