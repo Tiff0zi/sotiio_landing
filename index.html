@@ -223,14 +223,14 @@ button::-moz-focus-inner { border:0; padding:0; }
 }
   
 /* The working map is separate from the original #demo and its controls. */
-.live-map-section{padding-top:64px;padding-bottom:8px;scroll-margin-top:92px}
+.live-map-section{--viewer-scale:1;--viewer-frame-size:100%;padding-top:64px;padding-bottom:8px;scroll-margin-top:92px}
 .live-map-heading{text-align:center;margin:0 auto 26px;max-width:700px}
 .live-map-heading h2{font-size:clamp(28px,3.2vw,42px);line-height:1.15;letter-spacing:-.035em;margin:0 0 14px}
 .live-map-heading p{font-size:1rem;line-height:1.65;color:#667085;margin:0}
 .live-map-window{border:1px solid #e5e7eb;border-radius:13px;background:#fff;box-shadow:0 10px 50px -25px #0f172a40;overflow:hidden}
 .live-map-body{position:relative;overflow:hidden;background:#fff;height:clamp(520px,70vh,720px)}
-#guest-viewer-mount,.guest-demo-frame{position:absolute;inset:0;width:100%;height:100%;border:0}
-.guest-demo-frame{display:block;background:#fff}
+#guest-viewer-mount{position:absolute;inset:0;width:100%;height:100%}
+.guest-demo-frame{position:absolute;top:0;left:0;width:var(--viewer-frame-size);height:var(--viewer-frame-size);border:0;display:block;background:#fff;transform:scale(var(--viewer-scale));transform-origin:top left}
 .guest-demo-placeholder{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center;background:radial-gradient(circle at 1px 1px,#e8ecf2 1px,transparent 0) 0 0/22px 22px,#fff}
 .guest-demo-placeholder[hidden],.guest-demo-placeholder [hidden]{display:none!important}
 .guest-demo-placeholder>svg{width:35px;height:35px;color:#ff6a3c}
@@ -1486,7 +1486,7 @@ button::-moz-focus-inner { border:0; padding:0; }
     </div>
    </div>
   </dialog>
-  <script src="i18n-dictionary.js?v=20261130-session-reuse-1">
+  <script src="i18n-dictionary.js?v=20261130-live-map-1">
   </script>
   <script src="i18n-landing.js?v=20261128-2">
   </script>
@@ -1709,10 +1709,17 @@ function initializeGuestViewer() {
   const SESSION_URL = 'https://n8n.sotiio.com/webhook/landing_session';
   const AUTH_URL = 'https://n8n.sotiio.com/webhook/auth_me';
   const VIEWER_URL = 'https://app.sotiio.com/viewer.html?map_id=582020290626';
+  // Масштаб всего viewer в лендинге: 0.8 = 80%, 0.6 = 60%, 1 = 100%.
+  // Меняйте только это значение; размер блока останется прежним.
+  const VIEWER_SCALE = 0.8;
   const supportedOrigins = new Set(['https://sotiio.com', 'https://www.sotiio.com', 'https://app.sotiio.com']);
   const t = (key, fallback) => window.SotiioLandingI18n?.t(key, fallback) || fallback;
   let state = 'idle';
   let frameTimer = null;
+
+  const viewerScale = Number.isFinite(VIEWER_SCALE) && VIEWER_SCALE > 0 ? VIEWER_SCALE : 1;
+  section.style.setProperty('--viewer-scale', String(viewerScale));
+  section.style.setProperty('--viewer-frame-size', String(100 / viewerScale) + '%');
 
   function showState(next, titleKey, titleFallback, messageKey, messageFallback, canRetry = false) {
     state = next;
