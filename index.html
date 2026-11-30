@@ -221,7 +221,31 @@ button::-moz-focus-inner { border:0; padding:0; }
   .brand { font-size:1.375rem; }
   .brand-mark, .brand-mark svg { width:36px; height:36px; }
 }
-  </style>
+  
+/* The working map is separate from the original #demo and its controls. */
+.live-map-section{padding-top:64px;padding-bottom:8px;scroll-margin-top:92px}
+.live-map-heading{text-align:center;margin:0 auto 26px;max-width:700px}
+.live-map-heading h2{font-size:clamp(28px,3.2vw,42px);line-height:1.15;letter-spacing:-.035em;margin:0 0 14px}
+.live-map-heading p{font-size:1rem;line-height:1.65;color:#667085;margin:0}
+.live-map-window{border:1px solid #e5e7eb;border-radius:13px;background:#fff;box-shadow:0 10px 50px -25px #0f172a40;overflow:hidden}
+.live-map-body{position:relative;overflow:hidden;background:#fff;height:clamp(520px,70vh,720px)}
+#guest-viewer-mount,.guest-demo-frame{position:absolute;inset:0;width:100%;height:100%;border:0}
+.guest-demo-frame{display:block;background:#fff}
+.guest-demo-placeholder{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center;background:radial-gradient(circle at 1px 1px,#e8ecf2 1px,transparent 0) 0 0/22px 22px,#fff}
+.guest-demo-placeholder[hidden],.guest-demo-placeholder [hidden]{display:none!important}
+.guest-demo-placeholder>svg{width:35px;height:35px;color:#ff6a3c}
+.guest-demo-placeholder h3{margin:0;font-size:1.375rem;letter-spacing:-.025em}
+.guest-demo-placeholder p{max-width:440px;margin:0;color:#667085;font-size:.9375rem;line-height:1.7}
+.guest-demo-placeholder .button{margin-top:4px}
+.guest-demo-noscript{position:absolute;inset:auto 20px 20px;z-index:2;text-align:center;font-size:.875rem}
+.live-map-status{height:auto;min-height:36px;gap:16px;padding-top:8px;padding-bottom:8px;align-items:center}
+.live-map-status>span:last-child{white-space:nowrap}
+.live-map-window:fullscreen{display:flex;flex-direction:column;height:100dvh;border-radius:0}
+.live-map-window:fullscreen .live-map-body{flex:1;height:auto;min-height:0}
+.live-map-window:fullscreen .demo-topbar,.live-map-window:fullscreen .demo-status{flex-shrink:0}
+@media(max-width:760px){.live-map-section{padding-top:44px}.live-map-heading{margin-bottom:20px}.live-map-heading p{font-size:.875rem}.live-map-body{height:520px}.guest-demo-placeholder{padding:24px}.guest-demo-placeholder h3{font-size:1.125rem}.guest-demo-placeholder p{font-size:.8125rem}.live-map-status>span:last-child{display:none}}
+
+</style>
  </head>
  <body>
   <svg aria-hidden="true" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
@@ -505,6 +529,41 @@ button::-moz-focus-inner { border:0; padding:0; }
      Смотрите на область знаний целиком и приближайте нужную часть. Расположение элементов задаёт структура карты.
     </p>
    </section>
+
+   <section class="live-map-section section-wrap" id="live-map" aria-labelledby="live-map-title">
+    <div class="live-map-heading">
+     <h2 id="live-map-title" data-i18n="landing.demo.live.section_title">Исследуйте карту</h2>
+     <p data-i18n="landing.demo.live.section_description">Открывайте соты, читайте описания и переходите по связям.</p>
+    </div>
+    <div class="live-map-window">
+     <div class="demo-topbar">
+      <div class="demo-breadcrumb">
+       <span class="mini-brand" aria-hidden="true">s</span>
+       <strong data-i18n="landing.demo.live.map_title">Война и мир</strong>
+      </div>
+      <span class="demo-label" data-i18n="landing.demo.live.guest_label">Гостевой просмотр</span>
+      <button class="icon-button" id="live-map-fullscreen" type="button" aria-label="Развернуть карту" data-i18n-aria-label="landing.demo.live.fullscreen">
+       <svg aria-hidden="true"><use href="#i-expand"></use></svg>
+      </button>
+     </div>
+     <div class="live-map-body">
+      <div id="guest-viewer-mount" aria-busy="false"></div>
+      <div class="guest-demo-placeholder" id="guest-viewer-placeholder" role="status" aria-live="polite">
+       <svg aria-hidden="true"><use href="#i-hex"></use></svg>
+       <h3 id="guest-viewer-heading" data-i18n="landing.demo.live.idle_title">Исследуйте «Войну и мир»</h3>
+       <p id="guest-viewer-message" data-i18n="landing.demo.live.idle_message">Открывайте соты, читайте описания и изучайте связи.</p>
+       <button class="button button-dark" id="guest-viewer-retry" type="button" hidden data-i18n="landing.demo.live.retry">Повторить</button>
+       <a class="button button-dark" id="guest-viewer-site" href="https://sotiio.com/#live-map" target="_blank" rel="noopener" hidden data-i18n="landing.demo.live.open_site">Открыть Sotiio</a>
+      </div>
+      <noscript><p class="guest-demo-noscript">Для интерактивной карты включите JavaScript. Enable JavaScript to explore the map.</p></noscript>
+     </div>
+     <div class="demo-status live-map-status">
+      <span data-i18n="landing.demo.live.description">Нажмите на соту, чтобы открыть описание. Переключайте режимы и исследуйте связи прямо на карте.</span>
+      <span id="live-map-status" data-i18n="landing.demo.live.map_title">Война и мир</span>
+     </div>
+    </div>
+   </section>
+
    <div class="subject-strip section-wrap">
     <span>
      ДЛЯ ЗНАНИЙ, В КОТОРЫЕ ВОЗВРАЩАЮТСЯ
@@ -1427,7 +1486,7 @@ button::-moz-focus-inner { border:0; padding:0; }
     </div>
    </div>
   </dialog>
-  <script src="i18n-dictionary.js?v=20261128-2">
+  <script src="i18n-dictionary.js?v=20261130-live-below-1">
   </script>
   <script src="i18n-landing.js?v=20261128-2">
   </script>
@@ -1632,6 +1691,135 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initializeLandingDemo, { once: true });
 } else {
   initializeLandingDemo();
+}
+  </script>
+  <script>
+function initializeGuestViewer() {
+  'use strict';
+  const section = document.getElementById('live-map');
+  const mount = document.getElementById('guest-viewer-mount');
+  const placeholder = document.getElementById('guest-viewer-placeholder');
+  const heading = document.getElementById('guest-viewer-heading');
+  const message = document.getElementById('guest-viewer-message');
+  const retry = document.getElementById('guest-viewer-retry');
+  const siteLink = document.getElementById('guest-viewer-site');
+  const status = document.getElementById('live-map-status');
+  if (!section || !mount || !placeholder) return;
+
+  const SESSION_URL = 'https://n8n.sotiio.com/webhook/landing_session';
+  const VIEWER_URL = 'https://app.sotiio.com/viewer.html?map_id=582020290626';
+  const supportedOrigins = new Set(['https://sotiio.com', 'https://www.sotiio.com', 'https://app.sotiio.com']);
+  const t = (key, fallback) => window.SotiioLandingI18n?.t(key, fallback) || fallback;
+  let state = 'idle';
+  let frameTimer = null;
+
+  function showState(next, titleKey, titleFallback, messageKey, messageFallback, canRetry = false) {
+    state = next;
+    section.dataset.viewerState = next;
+    placeholder.hidden = false;
+    heading.textContent = t(titleKey, titleFallback);
+    message.textContent = t(messageKey, messageFallback);
+    status.textContent = heading.textContent;
+    retry.hidden = !canRetry;
+    retry.disabled = !canRetry;
+    siteLink.hidden = true;
+    mount.setAttribute('aria-busy', String(next === 'preparing' || next === 'loading'));
+  }
+
+  function showFailure() {
+    clearTimeout(frameTimer);
+    mount.replaceChildren();
+    showState('error', 'landing.demo.live.error_title', 'Не удалось открыть карту',
+      'landing.demo.live.error_message', 'Попробуйте ещё раз немного позже.', true);
+  }
+
+  function attachViewer() {
+    showState('loading', 'landing.demo.live.loading_title', 'Открываем карту',
+      'landing.demo.live.loading_message', 'Загружаем интерактивную карту «Война и мир».');
+    const frame = document.createElement('iframe');
+    frame.id = 'guest-viewer';
+    frame.className = 'guest-demo-frame';
+    frame.title = t('landing.demo.live.frame_title', 'Интерактивная карта «Война и мир»');
+    frame.setAttribute('allow', 'fullscreen; clipboard-write');
+    frame.setAttribute('allowfullscreen', '');
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox');
+    frame.addEventListener('load', () => {
+      if (state !== 'loading') return;
+      clearTimeout(frameTimer);
+      state = 'loaded';
+      section.dataset.viewerState = state;
+      mount.setAttribute('aria-busy', 'false');
+      placeholder.hidden = true;
+      status.textContent = t('landing.demo.live.loaded', 'Интерактивная карта');
+      // The viewer keeps its own loading, session and access checks.
+    }, {once: true});
+    frame.addEventListener('error', showFailure, {once: true});
+    frameTimer = setTimeout(showFailure, 25000);
+    frame.src = VIEWER_URL;
+    mount.replaceChildren(frame);
+  }
+
+  async function openViewer() {
+    if (state === 'preparing' || state === 'loading' || state === 'loaded') return;
+    if (window.SotiioSpace?.slug || !supportedOrigins.has(window.location.origin)) {
+      showState('site-only', 'landing.demo.live.site_title', 'Демонстрация на сайте Sotiio',
+        'landing.demo.live.site_message', 'Откройте основной сайт, чтобы исследовать карту.');
+      siteLink.hidden = false;
+      return;
+    }
+
+    showState('preparing', 'landing.demo.live.preparing_title', 'Готовим карту к просмотру',
+      'landing.demo.live.preparing_message', 'Регистрация для демонстрации не нужна.');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25000);
+    try {
+      const response = await fetch(SESSION_URL, {
+        method: 'POST', credentials: 'include', cache: 'no-store',
+        headers: {Accept: 'application/json'}, signal: controller.signal
+      });
+      const data = await response.json();
+      if (response.status === 409 && data?.error === 'SESSION_IN_USE') {
+        showState('existing-session', 'landing.demo.live.session_title', 'Ваш текущий вход сохранён',
+          'landing.demo.live.session_message', 'Для гостевой демонстрации откройте эту страницу в приватном окне браузера.', true);
+        return;
+      }
+      if (!response.ok || data?.ok !== true || data?.mode !== 'landing') {
+        showFailure();
+        return;
+      }
+      attachViewer();
+    } catch (_) {
+      showFailure();
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  retry.addEventListener('click', openViewer);
+  document.getElementById('live-map-fullscreen')?.addEventListener('click', async () => {
+    const panel = section.querySelector('.live-map-window');
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (panel.requestFullscreen) await panel.requestFullscreen();
+      else panel.scrollIntoView({block: 'center'});
+    } catch (_) { panel.scrollIntoView({block: 'center'}); }
+  });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      openViewer();
+    }, {rootMargin: '200px 0px'});
+    observer.observe(section);
+  } else {
+    openViewer();
+  }
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeGuestViewer, {once: true});
+} else {
+  initializeGuestViewer();
 }
   </script>
  </body>

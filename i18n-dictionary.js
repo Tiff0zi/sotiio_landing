@@ -6427,5 +6427,357 @@ window.SOTIIO_I18N = [
         "value": "Illustrative map of"
       }
     ]
+  },
+  {
+    "key": "landing.demo.live.idle_title",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Исследуйте «Войну и мир»"
+      },
+      {
+        "lang": "English",
+        "value": "Explore War and Peace"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.idle_message",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Открывайте соты, читайте описания и изучайте связи."
+      },
+      {
+        "lang": "English",
+        "value": "Open cells, read their descriptions, and explore connections."
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.retry",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Повторить"
+      },
+      {
+        "lang": "English",
+        "value": "Try again"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.open_site",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Открыть Sotiio"
+      },
+      {
+        "lang": "English",
+        "value": "Open Sotiio"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.description",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Нажмите на соту, чтобы открыть описание. Переключайте режимы и исследуйте связи прямо на карте."
+      },
+      {
+        "lang": "English",
+        "value": "Select a cell to open its description. Switch modes and explore connections directly on the map."
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.error_title",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Не удалось открыть карту"
+      },
+      {
+        "lang": "English",
+        "value": "Could not open the map"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.error_message",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Попробуйте ещё раз немного позже."
+      },
+      {
+        "lang": "English",
+        "value": "Please try again in a little while."
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.loading_title",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Открываем карту"
+      },
+      {
+        "lang": "English",
+        "value": "Opening the map"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.loading_message",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Загружаем интерактивную карту «Война и мир»."
+      },
+      {
+        "lang": "English",
+        "value": "Loading the interactive War and Peace map."
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.frame_title",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Интерактивная карта «Война и мир»"
+      },
+      {
+        "lang": "English",
+        "value": "Interactive War and Peace map"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.loaded",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Интерактивная карта"
+      },
+      {
+        "lang": "English",
+        "value": "Interactive map"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.site_title",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Демонстрация на сайте Sotiio"
+      },
+      {
+        "lang": "English",
+        "value": "Explore the demo on Sotiio"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.site_message",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Откройте основной сайт, чтобы исследовать карту."
+      },
+      {
+        "lang": "English",
+        "value": "Open the main website to explore the map."
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.preparing_title",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Готовим карту к просмотру"
+      },
+      {
+        "lang": "English",
+        "value": "Getting the map ready"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.preparing_message",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Регистрация для демонстрации не нужна."
+      },
+      {
+        "lang": "English",
+        "value": "No registration is needed for the demo."
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.session_title",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Ваш текущий вход сохранён"
+      },
+      {
+        "lang": "English",
+        "value": "Your current sign-in is preserved"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.session_message",
+    "file": "index.html",
+    "note": "Встроенная карта: гостевой просмотр",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Для гостевой демонстрации откройте эту страницу в приватном окне браузера."
+      },
+      {
+        "lang": "English",
+        "value": "To explore the guest demo, open this page in a private browser window."
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.section_title",
+    "file": "index.html",
+    "note": "Отдельная рабочая карта под существующей демонстрацией",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Исследуйте карту"
+      },
+      {
+        "lang": "English",
+        "value": "Explore the map"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.section_description",
+    "file": "index.html",
+    "note": "Отдельная рабочая карта под существующей демонстрацией",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Открывайте соты, читайте описания и переходите по связям."
+      },
+      {
+        "lang": "English",
+        "value": "Open cells, read descriptions, and follow connections."
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.map_title",
+    "file": "index.html",
+    "note": "Отдельная рабочая карта под существующей демонстрацией",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Война и мир"
+      },
+      {
+        "lang": "English",
+        "value": "War and Peace"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.guest_label",
+    "file": "index.html",
+    "note": "Отдельная рабочая карта под существующей демонстрацией",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Гостевой просмотр"
+      },
+      {
+        "lang": "English",
+        "value": "Guest view"
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.fullscreen",
+    "file": "index.html",
+    "note": "Отдельная рабочая карта под существующей демонстрацией",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Развернуть карту"
+      },
+      {
+        "lang": "English",
+        "value": "Expand the map"
+      }
+    ]
   }
 ];
