@@ -541,7 +541,7 @@ button::-moz-focus-inner { border:0; padding:0; }
        <span class="mini-brand" aria-hidden="true">s</span>
        <strong data-i18n="landing.demo.live.map_title">Война и мир</strong>
       </div>
-      <span class="demo-label" data-i18n="landing.demo.live.guest_label">Гостевой просмотр</span>
+      <span class="demo-label" data-i18n="landing.demo.live.guest_label">Просмотр карты</span>
       <button class="icon-button" id="live-map-fullscreen" type="button" aria-label="Развернуть карту" data-i18n-aria-label="landing.demo.live.fullscreen">
        <svg aria-hidden="true"><use href="#i-expand"></use></svg>
       </button>
@@ -1486,7 +1486,7 @@ button::-moz-focus-inner { border:0; padding:0; }
     </div>
    </div>
   </dialog>
-  <script src="i18n-dictionary.js?v=20261130-live-below-1">
+  <script src="i18n-dictionary.js?v=20261130-session-reuse-1">
   </script>
   <script src="i18n-landing.js?v=20261128-2">
   </script>
@@ -1707,6 +1707,7 @@ function initializeGuestViewer() {
   if (!section || !mount || !placeholder) return;
 
   const SESSION_URL = 'https://n8n.sotiio.com/webhook/landing_session';
+  const AUTH_URL = 'https://n8n.sotiio.com/webhook/auth_me';
   const VIEWER_URL = 'https://app.sotiio.com/viewer.html?map_id=582020290626';
   const supportedOrigins = new Set(['https://sotiio.com', 'https://www.sotiio.com', 'https://app.sotiio.com']);
   const t = (key, fallback) => window.SotiioLandingI18n?.t(key, fallback) || fallback;
@@ -1760,6 +1761,21 @@ function initializeGuestViewer() {
     mount.replaceChildren(frame);
   }
 
+  async function hasCurrentSession(signal) {
+    const response = await fetch(AUTH_URL, {
+      method: 'GET', credentials: 'include', cache: 'no-store',
+      headers: {Accept: 'application/json'}, signal
+    });
+    if (response.status === 401 || response.status === 403) return false;
+    if (!response.ok) throw new Error('Session check failed');
+    const data = await response.json();
+    if (data?.authenticated === false) return false;
+    if (data?.authenticated !== true || typeof data.user_id !== 'string' || !data.user_id.trim()) {
+      throw new Error('Invalid session response');
+    }
+    return data.realm === 'sotiio';
+  }
+
   async function openViewer() {
     if (state === 'preparing' || state === 'loading' || state === 'loaded') return;
     if (window.SotiioSpace?.slug || !supportedOrigins.has(window.location.origin)) {
@@ -1774,14 +1790,24 @@ function initializeGuestViewer() {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 25000);
     try {
+      // Keep the signed-in account and let the viewer load its existing map rights.
+      if (await hasCurrentSession(controller.signal)) {
+        attachViewer();
+        return;
+      }
       const response = await fetch(SESSION_URL, {
         method: 'POST', credentials: 'include', cache: 'no-store',
         headers: {Accept: 'application/json'}, signal: controller.signal
       });
       const data = await response.json();
       if (response.status === 409 && data?.error === 'SESSION_IN_USE') {
-        showState('existing-session', 'landing.demo.live.session_title', 'Ваш текущий вход сохранён',
-          'landing.demo.live.session_message', 'Для гостевой демонстрации откройте эту страницу в приватном окне браузера.', true);
+        // A sign-in may have completed between the first check and this request.
+        if (await hasCurrentSession(controller.signal)) {
+          attachViewer();
+          return;
+        }
+        showState('existing-session', 'landing.demo.live.session_title', 'Не удалось использовать текущий вход',
+          'landing.demo.live.session_message', 'Текущая сессия не подходит для основного сайта. Для гостевого просмотра откройте страницу в приватном окне браузера.', true);
         return;
       }
       if (!response.ok || data?.ok !== true || data?.mode !== 'landing') {

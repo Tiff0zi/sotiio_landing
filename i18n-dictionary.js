@@ -6676,11 +6676,11 @@ window.SOTIIO_I18N = [
     "text": [
       {
         "lang": "Russian",
-        "value": "Ваш текущий вход сохранён"
+        "value": "Не удалось использовать текущий вход"
       },
       {
         "lang": "English",
-        "value": "Your current sign-in is preserved"
+        "value": "Could not use your current sign-in"
       }
     ]
   },
@@ -6692,11 +6692,11 @@ window.SOTIIO_I18N = [
     "text": [
       {
         "lang": "Russian",
-        "value": "Для гостевой демонстрации откройте эту страницу в приватном окне браузера."
+        "value": "Текущая сессия не подходит для основного сайта. Для гостевого просмотра откройте страницу в приватном окне браузера."
       },
       {
         "lang": "English",
-        "value": "To explore the guest demo, open this page in a private browser window."
+        "value": "This session cannot be used on the main website. To view the map as a guest, open this page in a private browser window."
       }
     ]
   },
@@ -6756,11 +6756,11 @@ window.SOTIIO_I18N = [
     "text": [
       {
         "lang": "Russian",
-        "value": "Гостевой просмотр"
+        "value": "Просмотр карты"
       },
       {
         "lang": "English",
-        "value": "Guest view"
+        "value": "Map view"
       }
     ]
   },
