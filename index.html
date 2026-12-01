@@ -230,7 +230,7 @@ button::-moz-focus-inner { border:0; padding:0; }
 .live-map-window{border:1px solid #e5e7eb;border-radius:13px;background:#fff;box-shadow:0 10px 50px -25px #0f172a40;overflow:hidden}
 .live-map-body{position:relative;overflow:hidden;background:#fff;height:var(--live-body-height,min(70svh,720px))}
 #guest-viewer-mount{position:absolute;inset:0;width:100%;height:100%}
-.guest-demo-frame{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block;background:#fff;zoom:var(--viewer-scale)}
+.guest-demo-frame{position:absolute;top:0;left:0;width:1px;height:1px;max-width:none;max-height:none;border:0;display:block;background:#fff;transform:scale(var(--viewer-scale));transform-origin:top left}
 .guest-demo-placeholder{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center;background:radial-gradient(circle at 1px 1px,#e8ecf2 1px,transparent 0) 0 0/22px 22px,#fff}
 .guest-demo-placeholder[hidden],.guest-demo-placeholder [hidden]{display:none!important}
 .guest-demo-placeholder>svg{width:35px;height:35px;color:#ff6a3c}
@@ -1758,6 +1758,14 @@ function initializeGuestViewer() {
   const normalStatus = section.querySelector('.live-map-status');
   const tourStop = document.getElementById('live-tour-stop');
   const tourReplay = document.getElementById('live-tour-replay');
+  function sizeViewerFrame(frame = demoFrame) {
+    if (!frame) return;
+    // Explicit unscaled dimensions keep the iframe viewport identical across browsers.
+    const width = Math.max(1, mount.clientWidth / viewerScale) + 'px';
+    const height = Math.max(1, mount.clientHeight / viewerScale) + 'px';
+    if (frame.style.width !== width) frame.style.width = width;
+    if (frame.style.height !== height) frame.style.height = height;
+  }
   function reportDemoVisibility() {
     if (!VIEWER_DEMO || !demoFrame?.contentWindow) return;
     demoFrame.contentWindow.postMessage({
@@ -1779,6 +1787,7 @@ function initializeGuestViewer() {
       const chrome = panel.querySelector('.demo-topbar').getBoundingClientRect().height + footer.getBoundingClientRect().height;
       section.style.setProperty('--live-body-height', Math.max(120, Math.min(720, viewportBottom - safeTop - chrome - 40)) + 'px');
     }
+    sizeViewerFrame();
     const rect = panel.getBoundingClientRect();
     const visibleWidth = Math.max(0, Math.min(rect.right, innerWidth) - Math.max(rect.left, 0));
     // Small border/padding clipping must not pause a visible map and caption.
@@ -1793,8 +1802,7 @@ function initializeGuestViewer() {
     if (event.source !== demoFrame?.contentWindow || event.origin !== viewerAddress.origin) return;
     const data = event.data;
     if (data?.type === 'sotiio:demo:ready') { reportDemoVisibility(); return; }
-    if (data?.type === 'sotiio:demo:map-ready') { finishViewerLoad(); return; }
-    if (data?.type === 'sotiio:demo:map-error') { showFailure('viewer'); return; }
+    // Walkthrough readiness never controls the lifetime of the working viewer.
     if (data?.type !== 'sotiio:demo:caption' || typeof data.caption !== 'string' || !data.caption) return;
     const copy = (id, value) => {
       const el = document.getElementById(id), next = typeof value === 'string' ? value.slice(0,500) : '';
@@ -1821,7 +1829,7 @@ function initializeGuestViewer() {
   window.visualViewport?.addEventListener('scroll', scheduleDemoLayout);
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(scheduleDemoLayout);
-    for (const el of [document.querySelector('.site-header'),tour,normalStatus]) if (el) observer.observe(el);
+    for (const el of [document.querySelector('.site-header'),tour,normalStatus,mount]) if (el) observer.observe(el);
     window.addEventListener('pagehide', () => observer.disconnect(), {once:true});
   }
   scheduleDemoLayout();
@@ -1883,16 +1891,17 @@ function initializeGuestViewer() {
     frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox');
     frame.addEventListener('load', () => {
-      if (!VIEWER_DEMO) finishViewerLoad();
+      finishViewerLoad();
       reportDemoVisibility();
-      // A loaded iframe is not proof that its map has finished loading.
+      // Restore the independent viewer: it owns loading, session and map access checks.
     }, {once: true});
     frame.addEventListener('error', () => showFailure(), {once: true});
-    frameTimer = setTimeout(showFailure, 25000);
+    frameTimer = setTimeout(showFailure, 90000);
     const viewerUrl = new URL(VIEWER_URL);
     if (VIEWER_DEMO) viewerUrl.searchParams.set('landing_demo', '1');
     frame.src = viewerUrl.href;
     demoFrame = frame;
+    sizeViewerFrame(frame);
     mount.replaceChildren(frame);
   }
 
@@ -1933,7 +1942,7 @@ function initializeGuestViewer() {
     showState('preparing', 'landing.demo.live.preparing_title', 'Готовим карту к просмотру',
       'landing.demo.live.preparing_message', 'Регистрация для демонстрации не нужна.');
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 25000);
+    const timeout = setTimeout(() => controller.abort(), 75000);
     try {
       const result = await prepareViewerSession(controller.signal);
       if (!result.ok) { showFailure(result.reason); return; }
