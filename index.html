@@ -228,7 +228,7 @@ button::-moz-focus-inner { border:0; padding:0; }
 .live-map-heading h2{font-size:clamp(28px,3.2vw,42px);line-height:1.15;letter-spacing:-.035em;margin:0 0 14px}
 .live-map-heading p{font-size:1rem;line-height:1.65;color:#667085;margin:0}
 .live-map-window{border:1px solid #e5e7eb;border-radius:13px;background:#fff;box-shadow:0 10px 50px -25px #0f172a40;overflow:hidden}
-.live-map-body{position:relative;overflow:hidden;background:#fff;height:clamp(520px,70vh,720px)}
+.live-map-body{position:relative;overflow:hidden;background:#fff;height:var(--live-body-height,min(70svh,720px))}
 #guest-viewer-mount{position:absolute;inset:0;width:100%;height:100%}
 .guest-demo-frame{position:absolute;top:0;left:0;width:var(--viewer-frame-size);height:var(--viewer-frame-size);border:0;display:block;background:#fff;transform:scale(var(--viewer-scale));transform-origin:top left}
 .guest-demo-placeholder{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center;background:radial-gradient(circle at 1px 1px,#e8ecf2 1px,transparent 0) 0 0/22px 22px,#fff}
@@ -240,11 +240,30 @@ button::-moz-focus-inner { border:0; padding:0; }
 .guest-demo-noscript{position:absolute;inset:auto 20px 20px;z-index:2;text-align:center;font-size:.875rem}
 .live-map-status{height:auto;min-height:36px;gap:16px;padding-top:8px;padding-bottom:8px;align-items:center}
 .live-map-status>span:last-child{white-space:nowrap}
+html{scroll-snap-type:y proximity;scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
+.live-map-window{scroll-snap-align:center;scroll-snap-stop:normal}
 .live-map-window:fullscreen{display:flex;flex-direction:column;height:100dvh;border-radius:0}
 .live-map-window:fullscreen .live-map-body{flex:1;height:auto;min-height:0}
 .live-map-window:fullscreen .demo-topbar,.live-map-window:fullscreen .demo-status{flex-shrink:0}
-@media(max-width:760px){.live-map-section{padding-top:44px}.live-map-heading{margin-bottom:20px}.live-map-heading p{font-size:.875rem}.live-map-body{height:520px}.guest-demo-placeholder{padding:24px}.guest-demo-placeholder h3{font-size:1.125rem}.guest-demo-placeholder p{font-size:.8125rem}.live-map-status>span:last-child{display:none}}
+@media(max-width:760px){.live-map-section{padding-top:44px}.live-map-heading{margin-bottom:20px}.live-map-heading p{font-size:.875rem}.guest-demo-placeholder{padding:24px}.guest-demo-placeholder h3{font-size:1.125rem}.guest-demo-placeholder p{font-size:.8125rem}.live-map-status>span:last-child{display:none}}
 
+.live-map-status[hidden],.live-tour[hidden]{display:none!important}
+.live-tour{background:#fff;border-top:1px solid #e5e7eb;padding:12px 20px;display:flex;align-items:center;gap:18px;min-height:88px;flex-shrink:0}
+.live-tour-copy{flex:1;min-width:0}
+.live-tour-badge{font-size:11px;color:#cc4e26;font-weight:600;line-height:1.3;margin-bottom:3px}
+.live-tour-text{font-size:14px;font-weight:500;color:#182130;line-height:1.35}
+.live-tour-detail{font-size:12px;color:#667085;line-height:1.35;margin-top:3px}
+.live-tour-track{height:2px;background:#f2f4f7;margin-top:7px;overflow:hidden;max-width:420px}
+.live-tour-progress{height:100%;width:0;background:#ff6a3c}
+.live-tour[data-busy="true"] .live-tour-progress{width:35%!important;animation:live-tour-loading 1.2s ease-in-out infinite}
+.live-tour-actions{display:flex;gap:8px;flex-shrink:0}
+.live-tour-actions button{background:#fff;border:1px solid #e5e7eb;color:#344054;border-radius:8px;padding:9px 12px;font-size:12px;line-height:1.3}
+.live-tour button[hidden]{display:none}
+[data-viewer-state="preparing"] .guest-demo-placeholder>svg,[data-viewer-state="loading"] .guest-demo-placeholder>svg{animation:live-map-pulse 1.3s ease-in-out infinite alternate}
+@keyframes live-tour-loading{from{transform:translateX(-100%)}to{transform:translateX(390%)}}
+@keyframes live-map-pulse{from{opacity:.35}to{opacity:1}}
+@media(max-width:760px){.live-tour{padding:10px 12px;gap:10px;flex-wrap:wrap}.live-tour-copy{flex-basis:100%}.live-tour-actions{margin-left:auto}.live-tour-text{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.live-tour-progress,.guest-demo-placeholder>svg{animation:none!important}}
 </style>
  </head>
  <body>
@@ -556,6 +575,18 @@ button::-moz-focus-inner { border:0; padding:0; }
        <a class="button button-dark" id="guest-viewer-site" href="https://sotiio.com/#live-map" target="_blank" rel="noopener" hidden data-i18n="landing.demo.live.open_site">Открыть Sotiio</a>
       </div>
       <noscript><p class="guest-demo-noscript">Для интерактивной карты включите JavaScript. Enable JavaScript to explore the map.</p></noscript>
+     </div>
+     <div class="live-tour" id="live-tour" hidden>
+      <div class="live-tour-copy">
+       <div class="live-tour-badge" id="live-tour-badge"></div>
+       <div class="live-tour-text" id="live-tour-text" role="status" aria-live="polite"></div>
+       <div class="live-tour-detail" id="live-tour-detail"></div>
+       <div class="live-tour-track" aria-hidden="true"><div class="live-tour-progress" id="live-tour-progress"></div></div>
+      </div>
+      <div class="live-tour-actions">
+       <button type="button" id="live-tour-stop" hidden></button>
+       <button type="button" id="live-tour-replay" hidden></button>
+      </div>
      </div>
      <div class="demo-status live-map-status">
       <span data-i18n="landing.demo.live.description">Нажмите на соту, чтобы открыть описание. Переключайте режимы и исследуйте связи прямо на карте.</span>
@@ -1696,6 +1727,8 @@ if (document.readyState === 'loading') {
   <script>
 function initializeGuestViewer() {
   'use strict';
+  // A denied viewer may return to the landing inside its iframe; never nest another viewer.
+  if (window.parent !== window) return;
   const section = document.getElementById('live-map');
   const mount = document.getElementById('guest-viewer-mount');
   const placeholder = document.getElementById('guest-viewer-placeholder');
@@ -1708,42 +1741,93 @@ function initializeGuestViewer() {
 
   const SESSION_URL = 'https://n8n.sotiio.com/webhook/landing_session';
   const AUTH_URL = 'https://n8n.sotiio.com/webhook/auth_me';
-  const VIEWER_URL = 'https://app.sotiio.com/viewer.html?map_id=582020290626';
+  const spaceSlug = window.SotiioSpace?.slug || null;
+  const viewerAddress = new URL('https://app.sotiio.com/viewer.html?map_id=582020290626');
+  // Preserve the corporate proxy context. Backend rules decide map access.
+  if (spaceSlug) viewerAddress.host = window.location.host;
+  const VIEWER_URL = viewerAddress.href;
   // Масштаб всего viewer в лендинге: 0.8 = 80%, 0.6 = 60%, 1 = 100%.
   // Меняйте только это значение; размер блока останется прежним.
-  const VIEWER_SCALE = 0.8;
+  const VIEWER_SCALE = 0.6;
   const VIEWER_DEMO = true; // false — отключить автодемонстрацию для всех карт лендинга.
-  const supportedOrigins = new Set(['https://sotiio.com', 'https://www.sotiio.com', 'https://app.sotiio.com']);
   const t = (key, fallback) => window.SotiioLandingI18n?.t(key, fallback) || fallback;
   let state = 'idle';
   let frameTimer = null;
 
   let demoFrame = null;
   let demoVisible = false;
+  let layoutRequest = 0;
+  const panel = section.querySelector('.live-map-window');
+  const tour = document.getElementById('live-tour');
+  const normalStatus = section.querySelector('.live-map-status');
+  const tourStop = document.getElementById('live-tour-stop');
+  const tourReplay = document.getElementById('live-tour-replay');
   function reportDemoVisibility() {
     if (!VIEWER_DEMO || !demoFrame?.contentWindow) return;
     demoFrame.contentWindow.postMessage({
-      type: 'sotiio:demo:visibility',
-      visible: demoVisible && !document.hidden,
+      type: 'sotiio:demo:visibility', visible: demoVisible && !document.hidden, hostCaption: true,
       lang: window.SotiioLandingI18n?.lang || document.documentElement.lang || 'ru'
-    }, new URL(VIEWER_URL).origin);
+    }, viewerAddress.origin);
+  }
+  function updateDemoLayout() {
+    layoutRequest = 0;
+    const fullscreen = document.fullscreenElement === panel;
+    const header = document.querySelector('.site-header')?.getBoundingClientRect();
+    const viewportTop = window.visualViewport?.offsetTop || 0;
+    const viewportHeight = window.visualViewport?.height || innerHeight;
+    const viewportBottom = viewportTop + viewportHeight;
+    const safeTop = fullscreen ? viewportTop : Math.max(viewportTop, header?.bottom || 0);
+    if (!fullscreen) document.documentElement.style.setProperty('--demo-safe-top', (safeTop + 12) + 'px');
+    const footer = tour.hidden ? normalStatus : tour;
+    if (!fullscreen) {
+      const chrome = panel.querySelector('.demo-topbar').getBoundingClientRect().height + footer.getBoundingClientRect().height;
+      section.style.setProperty('--live-body-height', Math.max(120, Math.min(720, viewportBottom - safeTop - chrome - 40)) + 'px');
+    }
+    const rect = panel.getBoundingClientRect();
+    const visibleWidth = Math.max(0, Math.min(rect.right, innerWidth) - Math.max(rect.left, 0));
+    // Small border/padding clipping must not pause a visible map and caption.
+    const edgeTolerance = demoVisible ? 32 : 16;
+    demoVisible = rect.top >= safeTop - edgeTolerance && rect.bottom <= viewportBottom + edgeTolerance && visibleWidth >= rect.width * .95;
+    reportDemoVisibility();
+  }
+  function scheduleDemoLayout() {
+    if (!layoutRequest) layoutRequest = requestAnimationFrame(updateDemoLayout);
   }
   window.addEventListener('message', event => {
-    if (event.source !== demoFrame?.contentWindow || event.origin !== new URL(VIEWER_URL).origin) return;
-    if (event.data?.type === 'sotiio:demo:ready') reportDemoVisibility();
+    if (event.source !== demoFrame?.contentWindow || event.origin !== viewerAddress.origin) return;
+    const data = event.data;
+    if (data?.type === 'sotiio:demo:ready') { reportDemoVisibility(); return; }
+    if (data?.type === 'sotiio:demo:map-error') { showFailure('viewer'); return; }
+    if (data?.type !== 'sotiio:demo:caption' || typeof data.caption !== 'string' || !data.caption) return;
+    const copy = (id, value) => {
+      const el = document.getElementById(id), next = typeof value === 'string' ? value.slice(0,500) : '';
+      if (el.textContent !== next) el.textContent = next;
+    };
+    copy('live-tour-text', data.caption); copy('live-tour-detail', data.explanation); copy('live-tour-badge', data.badge);
+    copy('live-tour-stop', data.stopLabel); copy('live-tour-replay', data.replayLabel);
+    tourStop.hidden = data.stop !== true; tourReplay.hidden = data.replay !== true;
+    tour.dataset.busy = String(data.busy === true);
+    document.getElementById('live-tour-progress').style.width = (Math.max(0,Math.min(1,Number(data.progress)||0))*100) + '%';
+    if (tour.hidden) { tour.hidden = false; normalStatus.hidden = true; scheduleDemoLayout(); }
   });
-  document.addEventListener('visibilitychange', reportDemoVisibility);
-  if ('IntersectionObserver' in window) {
-    const demoObserver = new IntersectionObserver(entries => {
-      demoVisible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.35;
-      reportDemoVisibility();
-    }, {threshold: [0, 0.35]});
-    demoObserver.observe(mount.parentElement);
-    window.addEventListener('pagehide', () => demoObserver.disconnect(), {once: true});
-  } else {
-    demoVisible = true;
+  for (const [button, action] of [[tourStop,'stop'],[tourReplay,'replay']]) {
+    button.addEventListener('click', () => {
+      if (action === 'replay' && !demoVisible) panel.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      demoFrame?.contentWindow?.postMessage({type:'sotiio:demo:control',action},viewerAddress.origin);
+    });
   }
-
+  document.addEventListener('visibilitychange', reportDemoVisibility);
+  document.addEventListener('fullscreenchange', scheduleDemoLayout);
+  window.addEventListener('scroll', scheduleDemoLayout, {passive:true});
+  window.addEventListener('resize', scheduleDemoLayout);
+  window.visualViewport?.addEventListener('resize', scheduleDemoLayout);
+  window.visualViewport?.addEventListener('scroll', scheduleDemoLayout);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(scheduleDemoLayout);
+    for (const el of [document.querySelector('.site-header'),tour,normalStatus]) if (el) observer.observe(el);
+    window.addEventListener('pagehide', () => observer.disconnect(), {once:true});
+  }
+  scheduleDemoLayout();
 
   const viewerScale = Number.isFinite(VIEWER_SCALE) && VIEWER_SCALE > 0 ? VIEWER_SCALE : 1;
   section.style.setProperty('--viewer-scale', String(viewerScale));
@@ -1762,12 +1846,22 @@ function initializeGuestViewer() {
     mount.setAttribute('aria-busy', String(next === 'preparing' || next === 'loading'));
   }
 
-  function showFailure() {
+  function showFailure(reason = 'network') {
     clearTimeout(frameTimer);
     demoFrame = null;
     mount.replaceChildren();
+    tour.hidden = true; normalStatus.hidden = false;
     showState('error', 'landing.demo.live.error_title', 'Не удалось открыть карту',
       'landing.demo.live.error_message', 'Попробуйте ещё раз немного позже.', true);
+    const en = /^en/i.test(window.SotiioLandingI18n?.lang || document.documentElement.lang || '');
+    const messages = {
+      session: ['Не удалось открыть демонстрацию с текущим входом. Ваш вход сохранён.', 'The demo could not use your current sign-in. Your sign-in is preserved.'],
+      denied: ['Сервер не разрешил открыть демонстрацию для этого запроса.', 'The server did not allow this demo request.'],
+      viewer: ['Не удалось загрузить карту. Доступ зависит от прав текущего пользователя. Можно повторить загрузку.', 'The map could not load. Access depends on the current user’s permissions. You can retry.'],
+      network: ['Не удалось загрузить карту. Проверьте соединение и повторите загрузку.', 'The map could not load. Check your connection and retry.']
+    };
+    message.textContent = (messages[reason] || messages.network)[en ? 1 : 0];
+    scheduleDemoLayout();
   }
 
   function attachViewer() {
@@ -1792,7 +1886,7 @@ function initializeGuestViewer() {
       reportDemoVisibility();
       // The viewer keeps its own loading, session and access checks.
     }, {once: true});
-    frame.addEventListener('error', showFailure, {once: true});
+    frame.addEventListener('error', () => showFailure(), {once: true});
     frameTimer = setTimeout(showFailure, 25000);
     const viewerUrl = new URL(VIEWER_URL);
     if (VIEWER_DEMO) viewerUrl.searchParams.set('landing_demo', '1');
@@ -1813,18 +1907,11 @@ function initializeGuestViewer() {
     if (data?.authenticated !== true || typeof data.user_id !== 'string' || !data.user_id.trim()) {
       throw new Error('Invalid session response');
     }
-    return data.realm === 'sotiio';
+    return data.realm === (spaceSlug || 'sotiio');
   }
 
   async function openViewer() {
     if (state === 'preparing' || state === 'loading' || state === 'loaded') return;
-    if (window.SotiioSpace?.slug || !supportedOrigins.has(window.location.origin)) {
-      showState('site-only', 'landing.demo.live.site_title', 'Демонстрация на сайте Sotiio',
-        'landing.demo.live.site_message', 'Откройте основной сайт, чтобы исследовать карту.');
-      siteLink.hidden = false;
-      return;
-    }
-
     showState('preparing', 'landing.demo.live.preparing_title', 'Готовим карту к просмотру',
       'landing.demo.live.preparing_message', 'Регистрация для демонстрации не нужна.');
     const controller = new AbortController();
@@ -1846,12 +1933,11 @@ function initializeGuestViewer() {
           attachViewer();
           return;
         }
-        showState('existing-session', 'landing.demo.live.session_title', 'Не удалось использовать текущий вход',
-          'landing.demo.live.session_message', 'Текущая сессия не подходит для основного сайта. Для гостевого просмотра откройте страницу в приватном окне браузера.', true);
+        showFailure('session');
         return;
       }
       if (!response.ok || data?.ok !== true || data?.mode !== 'landing') {
-        showFailure();
+        showFailure(response.status === 403 ? 'denied' : 'network');
         return;
       }
       attachViewer();
@@ -1871,16 +1957,8 @@ function initializeGuestViewer() {
       else panel.scrollIntoView({block: 'center'});
     } catch (_) { panel.scrollIntoView({block: 'center'}); }
   });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      observer.disconnect();
-      openViewer();
-    }, {rootMargin: '200px 0px'});
-    observer.observe(section);
-  } else {
-    openViewer();
-  }
+  // Load immediately; only the optional walkthrough waits until the block is in view.
+  openViewer();
 }
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initializeGuestViewer, {once: true});
