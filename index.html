@@ -1739,16 +1739,12 @@ function initializeGuestViewer() {
   const status = document.getElementById('live-map-status');
   if (!section || !mount || !placeholder) return;
 
-  const SESSION_URL = 'https://n8n.sotiio.com/webhook/landing_session';
-  const AUTH_URL = 'https://n8n.sotiio.com/webhook/auth_me';
-  const spaceSlug = window.SotiioSpace?.slug || null;
+  // The guest demo uses the app realm, including on space landing pages.
   const viewerAddress = new URL('https://app.sotiio.com/viewer.html?map_id=582020290626');
-  // Preserve the corporate proxy context. Backend rules decide map access.
-  if (spaceSlug) viewerAddress.host = window.location.host;
   const VIEWER_URL = viewerAddress.href;
   // Масштаб всего viewer в лендинге: 0.8 = 80%, 0.6 = 60%, 1 = 100%.
   // Меняйте только это значение; размер блока останется прежним.
-  const VIEWER_SCALE = 0.8;
+  const VIEWER_SCALE = 0.6;
   const VIEWER_DEMO = true; // false — отключить автодемонстрацию для всех карт лендинга.
   const t = (key, fallback) => window.SotiioLandingI18n?.t(key, fallback) || fallback;
   let state = 'idle';
@@ -1895,19 +1891,36 @@ function initializeGuestViewer() {
     mount.replaceChildren(frame);
   }
 
-  async function hasCurrentSession(signal) {
-    const response = await fetch(AUTH_URL, {
-      method: 'GET', credentials: 'include', cache: 'no-store',
-      headers: {Accept: 'application/json'}, signal
+  function prepareViewerSession(signal) {
+    return new Promise((resolve, reject) => {
+      const frame = document.createElement('iframe');
+      frame.hidden = true;
+      frame.tabIndex = -1;
+      frame.setAttribute('aria-hidden', 'true');
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      const cleanup = () => {
+        window.removeEventListener('message', receive);
+        signal.removeEventListener('abort', abort);
+        frame.remove();
+      };
+      const fail = () => { cleanup(); reject(new Error('Demo session unavailable')); };
+      const abort = fail;
+      const receive = event => {
+        if (event.source !== frame.contentWindow || event.origin !== viewerAddress.origin) return;
+        const data = event.data;
+        if (data?.type !== 'sotiio:demo:session' || typeof data.ok !== 'boolean') return;
+        cleanup();
+        resolve({ok: data.ok, reason: ['session', 'denied', 'network'].includes(data.reason) ? data.reason : 'network'});
+      };
+      window.addEventListener('message', receive);
+      signal.addEventListener('abort', abort, {once: true});
+      frame.addEventListener('error', fail, {once: true});
+      if (signal.aborted) { abort(); return; }
+      // Run guest preparation at the viewer origin, regardless of the landing hostname.
+      frame.src = new URL('viewer_demo_session.html?v=20261201-1', viewerAddress).href;
+      document.body.appendChild(frame);
     });
-    if (response.status === 401 || response.status === 403) return false;
-    if (!response.ok) throw new Error('Session check failed');
-    const data = await response.json();
-    if (data?.authenticated === false) return false;
-    if (data?.authenticated !== true || typeof data.user_id !== 'string' || !data.user_id.trim()) {
-      throw new Error('Invalid session response');
-    }
-    return data.realm === (spaceSlug || 'sotiio');
   }
 
   async function openViewer() {
@@ -1917,29 +1930,8 @@ function initializeGuestViewer() {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 25000);
     try {
-      // Keep the signed-in account and let the viewer load its existing map rights.
-      if (await hasCurrentSession(controller.signal)) {
-        attachViewer();
-        return;
-      }
-      const response = await fetch(SESSION_URL, {
-        method: 'POST', credentials: 'include', cache: 'no-store',
-        headers: {Accept: 'application/json'}, signal: controller.signal
-      });
-      const data = await response.json();
-      if (response.status === 409 && data?.error === 'SESSION_IN_USE') {
-        // A sign-in may have completed between the first check and this request.
-        if (await hasCurrentSession(controller.signal)) {
-          attachViewer();
-          return;
-        }
-        showFailure('session');
-        return;
-      }
-      if (!response.ok || data?.ok !== true || data?.mode !== 'landing') {
-        showFailure(response.status === 403 ? 'denied' : 'network');
-        return;
-      }
+      const result = await prepareViewerSession(controller.signal);
+      if (!result.ok) { showFailure(result.reason); return; }
       attachViewer();
     } catch (_) {
       showFailure();
