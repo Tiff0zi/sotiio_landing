@@ -223,14 +223,14 @@ button::-moz-focus-inner { border:0; padding:0; }
 }
   
 /* The working map is separate from the original #demo and its controls. */
-.live-map-section{--viewer-scale:1;--viewer-frame-size:100%;padding-top:64px;padding-bottom:8px;scroll-margin-top:92px}
+.live-map-section{--viewer-scale:1;padding-top:64px;padding-bottom:8px;scroll-margin-top:92px}
 .live-map-heading{text-align:center;margin:0 auto 26px;max-width:700px}
 .live-map-heading h2{font-size:clamp(28px,3.2vw,42px);line-height:1.15;letter-spacing:-.035em;margin:0 0 14px}
 .live-map-heading p{font-size:1rem;line-height:1.65;color:#667085;margin:0}
 .live-map-window{border:1px solid #e5e7eb;border-radius:13px;background:#fff;box-shadow:0 10px 50px -25px #0f172a40;overflow:hidden}
 .live-map-body{position:relative;overflow:hidden;background:#fff;height:var(--live-body-height,min(70svh,720px))}
 #guest-viewer-mount{position:absolute;inset:0;width:100%;height:100%}
-.guest-demo-frame{position:absolute;top:0;left:0;width:var(--viewer-frame-size);height:var(--viewer-frame-size);border:0;display:block;background:#fff;transform:scale(var(--viewer-scale));transform-origin:top left}
+.guest-demo-frame{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block;background:#fff;zoom:var(--viewer-scale)}
 .guest-demo-placeholder{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:30px;text-align:center;background:radial-gradient(circle at 1px 1px,#e8ecf2 1px,transparent 0) 0 0/22px 22px,#fff}
 .guest-demo-placeholder[hidden],.guest-demo-placeholder [hidden]{display:none!important}
 .guest-demo-placeholder>svg{width:35px;height:35px;color:#ff6a3c}
@@ -1739,16 +1739,12 @@ function initializeGuestViewer() {
   const status = document.getElementById('live-map-status');
   if (!section || !mount || !placeholder) return;
 
-  const SESSION_URL = 'https://n8n.sotiio.com/webhook/landing_session';
-  const AUTH_URL = 'https://n8n.sotiio.com/webhook/auth_me';
-  const spaceSlug = window.SotiioSpace?.slug || null;
+  // The guest demo uses the app realm, including on space landing pages.
   const viewerAddress = new URL('https://app.sotiio.com/viewer.html?map_id=582020290626');
-  // Preserve the corporate proxy context. Backend rules decide map access.
-  if (spaceSlug) viewerAddress.host = window.location.host;
   const VIEWER_URL = viewerAddress.href;
   // Масштаб всего viewer в лендинге: 0.8 = 80%, 0.6 = 60%, 1 = 100%.
   // Меняйте только это значение; размер блока останется прежним.
-  const VIEWER_SCALE = 0.6;
+  const VIEWER_SCALE = 0.8;
   const VIEWER_DEMO = true; // false — отключить автодемонстрацию для всех карт лендинга.
   const t = (key, fallback) => window.SotiioLandingI18n?.t(key, fallback) || fallback;
   let state = 'idle';
@@ -1797,6 +1793,7 @@ function initializeGuestViewer() {
     if (event.source !== demoFrame?.contentWindow || event.origin !== viewerAddress.origin) return;
     const data = event.data;
     if (data?.type === 'sotiio:demo:ready') { reportDemoVisibility(); return; }
+    if (data?.type === 'sotiio:demo:map-ready') { finishViewerLoad(); return; }
     if (data?.type === 'sotiio:demo:map-error') { showFailure('viewer'); return; }
     if (data?.type !== 'sotiio:demo:caption' || typeof data.caption !== 'string' || !data.caption) return;
     const copy = (id, value) => {
@@ -1831,7 +1828,6 @@ function initializeGuestViewer() {
 
   const viewerScale = Number.isFinite(VIEWER_SCALE) && VIEWER_SCALE > 0 ? VIEWER_SCALE : 1;
   section.style.setProperty('--viewer-scale', String(viewerScale));
-  section.style.setProperty('--viewer-frame-size', String(100 / viewerScale) + '%');
 
   function showState(next, titleKey, titleFallback, messageKey, messageFallback, canRetry = false) {
     state = next;
@@ -1864,6 +1860,17 @@ function initializeGuestViewer() {
     scheduleDemoLayout();
   }
 
+  function finishViewerLoad() {
+    if (state !== 'loading' || !demoFrame) return;
+    clearTimeout(frameTimer);
+    state = 'loaded';
+    section.dataset.viewerState = state;
+    mount.setAttribute('aria-busy', 'false');
+    placeholder.hidden = true;
+    status.textContent = t('landing.demo.live.loaded', 'Интерактивная карта');
+    reportDemoVisibility();
+  }
+
   function attachViewer() {
     showState('loading', 'landing.demo.live.loading_title', 'Открываем карту',
       'landing.demo.live.loading_message', 'Загружаем интерактивную карту «Война и мир».');
@@ -1876,15 +1883,9 @@ function initializeGuestViewer() {
     frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox');
     frame.addEventListener('load', () => {
-      if (state !== 'loading') return;
-      clearTimeout(frameTimer);
-      state = 'loaded';
-      section.dataset.viewerState = state;
-      mount.setAttribute('aria-busy', 'false');
-      placeholder.hidden = true;
-      status.textContent = t('landing.demo.live.loaded', 'Интерактивная карта');
+      if (!VIEWER_DEMO) finishViewerLoad();
       reportDemoVisibility();
-      // The viewer keeps its own loading, session and access checks.
+      // A loaded iframe is not proof that its map has finished loading.
     }, {once: true});
     frame.addEventListener('error', () => showFailure(), {once: true});
     frameTimer = setTimeout(showFailure, 25000);
@@ -1895,19 +1896,36 @@ function initializeGuestViewer() {
     mount.replaceChildren(frame);
   }
 
-  async function hasCurrentSession(signal) {
-    const response = await fetch(AUTH_URL, {
-      method: 'GET', credentials: 'include', cache: 'no-store',
-      headers: {Accept: 'application/json'}, signal
+  function prepareViewerSession(signal) {
+    return new Promise((resolve, reject) => {
+      const frame = document.createElement('iframe');
+      frame.hidden = true;
+      frame.tabIndex = -1;
+      frame.setAttribute('aria-hidden', 'true');
+      frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      const cleanup = () => {
+        window.removeEventListener('message', receive);
+        signal.removeEventListener('abort', abort);
+        frame.remove();
+      };
+      const fail = () => { cleanup(); reject(new Error('Demo session unavailable')); };
+      const abort = fail;
+      const receive = event => {
+        if (event.source !== frame.contentWindow || event.origin !== viewerAddress.origin) return;
+        const data = event.data;
+        if (data?.type !== 'sotiio:demo:session' || typeof data.ok !== 'boolean') return;
+        cleanup();
+        resolve({ok: data.ok, reason: ['session', 'denied', 'network'].includes(data.reason) ? data.reason : 'network'});
+      };
+      window.addEventListener('message', receive);
+      signal.addEventListener('abort', abort, {once: true});
+      frame.addEventListener('error', fail, {once: true});
+      if (signal.aborted) { abort(); return; }
+      // Run guest preparation at the viewer origin, regardless of the landing hostname.
+      frame.src = new URL('viewer_demo_session.html', viewerAddress).href;
+      document.body.appendChild(frame);
     });
-    if (response.status === 401 || response.status === 403) return false;
-    if (!response.ok) throw new Error('Session check failed');
-    const data = await response.json();
-    if (data?.authenticated === false) return false;
-    if (data?.authenticated !== true || typeof data.user_id !== 'string' || !data.user_id.trim()) {
-      throw new Error('Invalid session response');
-    }
-    return data.realm === (spaceSlug || 'sotiio');
   }
 
   async function openViewer() {
@@ -1917,29 +1935,8 @@ function initializeGuestViewer() {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 25000);
     try {
-      // Keep the signed-in account and let the viewer load its existing map rights.
-      if (await hasCurrentSession(controller.signal)) {
-        attachViewer();
-        return;
-      }
-      const response = await fetch(SESSION_URL, {
-        method: 'POST', credentials: 'include', cache: 'no-store',
-        headers: {Accept: 'application/json'}, signal: controller.signal
-      });
-      const data = await response.json();
-      if (response.status === 409 && data?.error === 'SESSION_IN_USE') {
-        // A sign-in may have completed between the first check and this request.
-        if (await hasCurrentSession(controller.signal)) {
-          attachViewer();
-          return;
-        }
-        showFailure('session');
-        return;
-      }
-      if (!response.ok || data?.ok !== true || data?.mode !== 'landing') {
-        showFailure(response.status === 403 ? 'denied' : 'network');
-        return;
-      }
+      const result = await prepareViewerSession(controller.signal);
+      if (!result.ok) { showFailure(result.reason); return; }
       attachViewer();
     } catch (_) {
       showFailure();
