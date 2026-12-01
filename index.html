@@ -1712,10 +1712,38 @@ function initializeGuestViewer() {
   // Масштаб всего viewer в лендинге: 0.8 = 80%, 0.6 = 60%, 1 = 100%.
   // Меняйте только это значение; размер блока останется прежним.
   const VIEWER_SCALE = 0.8;
+  const VIEWER_DEMO = true; // false — отключить автодемонстрацию для всех карт лендинга.
   const supportedOrigins = new Set(['https://sotiio.com', 'https://www.sotiio.com', 'https://app.sotiio.com']);
   const t = (key, fallback) => window.SotiioLandingI18n?.t(key, fallback) || fallback;
   let state = 'idle';
   let frameTimer = null;
+
+  let demoFrame = null;
+  let demoVisible = false;
+  function reportDemoVisibility() {
+    if (!VIEWER_DEMO || !demoFrame?.contentWindow) return;
+    demoFrame.contentWindow.postMessage({
+      type: 'sotiio:demo:visibility',
+      visible: demoVisible && !document.hidden,
+      lang: window.SotiioLandingI18n?.lang || document.documentElement.lang || 'ru'
+    }, new URL(VIEWER_URL).origin);
+  }
+  window.addEventListener('message', event => {
+    if (event.source !== demoFrame?.contentWindow || event.origin !== new URL(VIEWER_URL).origin) return;
+    if (event.data?.type === 'sotiio:demo:ready') reportDemoVisibility();
+  });
+  document.addEventListener('visibilitychange', reportDemoVisibility);
+  if ('IntersectionObserver' in window) {
+    const demoObserver = new IntersectionObserver(entries => {
+      demoVisible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.35;
+      reportDemoVisibility();
+    }, {threshold: [0, 0.35]});
+    demoObserver.observe(mount.parentElement);
+    window.addEventListener('pagehide', () => demoObserver.disconnect(), {once: true});
+  } else {
+    demoVisible = true;
+  }
+
 
   const viewerScale = Number.isFinite(VIEWER_SCALE) && VIEWER_SCALE > 0 ? VIEWER_SCALE : 1;
   section.style.setProperty('--viewer-scale', String(viewerScale));
@@ -1736,6 +1764,7 @@ function initializeGuestViewer() {
 
   function showFailure() {
     clearTimeout(frameTimer);
+    demoFrame = null;
     mount.replaceChildren();
     showState('error', 'landing.demo.live.error_title', 'Не удалось открыть карту',
       'landing.demo.live.error_message', 'Попробуйте ещё раз немного позже.', true);
@@ -1760,11 +1789,15 @@ function initializeGuestViewer() {
       mount.setAttribute('aria-busy', 'false');
       placeholder.hidden = true;
       status.textContent = t('landing.demo.live.loaded', 'Интерактивная карта');
+      reportDemoVisibility();
       // The viewer keeps its own loading, session and access checks.
     }, {once: true});
     frame.addEventListener('error', showFailure, {once: true});
     frameTimer = setTimeout(showFailure, 25000);
-    frame.src = VIEWER_URL;
+    const viewerUrl = new URL(VIEWER_URL);
+    if (VIEWER_DEMO) viewerUrl.searchParams.set('landing_demo', '1');
+    frame.src = viewerUrl.href;
+    demoFrame = frame;
     mount.replaceChildren(frame);
   }
 
