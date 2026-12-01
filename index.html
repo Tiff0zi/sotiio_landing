@@ -1744,7 +1744,7 @@ function initializeGuestViewer() {
   const VIEWER_URL = viewerAddress.href;
   // Масштаб всего viewer в лендинге: 0.8 = 80%, 0.6 = 60%, 1 = 100%.
   // Меняйте только это значение; размер блока останется прежним.
-  const VIEWER_SCALE = 0.6;
+  const VIEWER_SCALE = 0.8;
   const VIEWER_DEMO = true; // false — отключить автодемонстрацию для всех карт лендинга.
   const t = (key, fallback) => window.SotiioLandingI18n?.t(key, fallback) || fallback;
   let state = 'idle';
