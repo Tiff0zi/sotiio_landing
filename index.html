@@ -1711,9 +1711,20 @@ function initializeGuestViewer() {
   // The guest demo uses the app realm, including on space landing pages.
   const viewerAddress = new URL('https://app.sotiio.com/viewer.html?map_id=582020290626');
   const VIEWER_URL = viewerAddress.href;
-  // Масштаб всего viewer в лендинге: 0.8 = 80%, 0.6 = 60%, 1 = 100%.
-  // Меняйте только это значение; размер блока останется прежним.
-  const VIEWER_SCALE = 0.8;
+  // Масштаб только встроенного iframe; viewer.html и pixi.html не меняются.
+  // Здесь можно настроить оба варианта или отключить автоопределение.
+  const VIEWER_AUTO_SCALE = true;       // false — всегда использовать VIEWER_SCALE.
+  const VIEWER_SCALE = 0.8;             // Фиксированный масштаб при AUTO_SCALE = false.
+  const VIEWER_SCALE_HIGH_DPI = 0.8;    // Высокая плотность: 80%.
+  const VIEWER_SCALE_STANDARD = 1;      // Обычный экран: 100%.
+  const VIEWER_HIGH_DPI_FROM = 1.75;    // DPR — с учётом масштаба ОС и браузера.
+  function getViewerScale() {
+    const configured = VIEWER_AUTO_SCALE
+      ? ((window.devicePixelRatio || 1) >= VIEWER_HIGH_DPI_FROM ? VIEWER_SCALE_HIGH_DPI : VIEWER_SCALE_STANDARD)
+      : VIEWER_SCALE;
+    return Number.isFinite(configured) && configured > 0 ? configured : 1;
+  }
+  let viewerScale = getViewerScale();
   const VIEWER_DEMO = true; // false — отключить автодемонстрацию для всех карт лендинга.
   const t = (key, fallback) => window.SotiioLandingI18n?.t(key, fallback) || fallback;
   let state = 'idle';
@@ -1740,6 +1751,11 @@ function initializeGuestViewer() {
   }
   function updateDemoLayout() {
     layoutRequest = 0;
+    const nextScale = getViewerScale();
+    if (nextScale !== viewerScale) {
+      viewerScale = nextScale;
+      section.style.setProperty('--viewer-scale', String(viewerScale));
+    }
     const fullscreen = document.fullscreenElement === panel;
     const header = document.querySelector('.site-header')?.getBoundingClientRect();
     const viewportTop = window.visualViewport?.offsetTop || 0;
@@ -1780,8 +1796,20 @@ function initializeGuestViewer() {
   }
   scheduleDemoLayout();
 
-  const viewerScale = Number.isFinite(VIEWER_SCALE) && VIEWER_SCALE > 0 ? VIEWER_SCALE : 1;
   section.style.setProperty('--viewer-scale', String(viewerScale));
+  // A display change can update DPR without changing the outer window dimensions.
+  let viewerDensityQuery = null;
+  function watchViewerDensity() {
+    viewerDensityQuery?.removeEventListener('change', onViewerDensityChange);
+    viewerDensityQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    viewerDensityQuery.addEventListener('change', onViewerDensityChange);
+  }
+  function onViewerDensityChange() {
+    watchViewerDensity();
+    scheduleDemoLayout();
+  }
+  window.addEventListener('pageshow', onViewerDensityChange);
+  watchViewerDensity();
 
   function showState(next, titleKey, titleFallback, messageKey, messageFallback, canRetry = false) {
     state = next;
