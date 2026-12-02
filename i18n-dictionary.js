@@ -6564,11 +6564,11 @@ window.SOTIIO_I18N = [
     "text": [
       {
         "lang": "Russian",
-        "value": "Загружаем интерактивную карту «Война и мир»."
+        "value": "Загружаем интерактивную карту."
       },
       {
         "lang": "English",
-        "value": "Loading the interactive War and Peace map."
+        "value": "Loading the interactive map."
       }
     ]
   },
@@ -6777,6 +6777,66 @@ window.SOTIIO_I18N = [
       {
         "lang": "English",
         "value": "Expand the map"
+      }
+    ]
+  },
+  {
+    "key": "landing.hero.current.first",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Вся область знаний —"
+      },
+      {
+        "lang": "English",
+        "value": "A world of knowledge —"
+      }
+    ]
+  },
+  {
+    "key": "landing.hero.current.second",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "как на ладони."
+      },
+      {
+        "lang": "English",
+        "value": "at your fingertips."
+      }
+    ]
+  },
+  {
+    "key": "landing.hero.current.description",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Погружайтесь в тему, не теряясь среди страниц и ссылок. Охватывайте взглядом целую область знаний, исследуйте взаимосвязи и осваивайте больше, чем когда-либо."
+      },
+      {
+        "lang": "English",
+        "value": "Dive into a topic without getting lost in a maze of pages and links. See the big picture, explore how it all connects, and learn more than ever before."
+      }
+    ]
+  },
+  {
+    "key": "landing.demo.live.current_title",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Интерактивная карта"
+      },
+      {
+        "lang": "English",
+        "value": "Interactive map"
       }
     ]
   }
