@@ -1,0 +1,23 @@
+/* Live viewer replaces the illustrative hero demo. Independent of app styles. */
+.hero h1 .hero-first{color:var(--ink,#0f172a)}
+.hero-copy{max-width:830px;margin-inline:auto;text-wrap:pretty}
+.hero-actions{margin-top:28px}
+.hero{padding-bottom:46px}
+.live-map-section{padding-top:0;margin-top:0}
+.live-map-heading{display:none}
+.live-map-window{border:0;box-shadow:0 0 0 1px #0f172a06,0 18px 64px -32px #23375430;border-radius:16px}
+.live-map-window>.demo-topbar{height:58px;border-bottom:1px solid #f1f2f6;padding-inline:24px}
+.live-map-body{background:#fff}
+.live-map-window>.demo-topbar{min-height:58px;height:auto;box-sizing:border-box;padding:10px 20px;gap:12px}
+.live-map-window>.demo-topbar .demo-breadcrumb{min-width:0;flex:1}
+.live-map-window>.demo-topbar .demo-breadcrumb strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live-map-window>.demo-topbar .demo-label{display:none}
+.tour-controls{position:relative;flex-shrink:0}
+.tour-controls[hidden],.tour-controls [hidden]{display:none!important}
+.tour-controls button{display:block;border:0;border-radius:8px;padding:9px 12px;font-family:inherit;font-size:.8125rem;font-weight:500;line-height:1.35;background:#f5f6fa;color:#344054;cursor:pointer;white-space:nowrap}
+.tour-controls button:hover{background:#eceef6}
+.tour-controls button:focus-visible{outline:2px solid #ff6a3c;outline-offset:3px}
+.tour-controls button:disabled{opacity:.5;cursor:default}
+.tour-notice{position:absolute;right:0;top:calc(100% + 8px);width:220px;padding:10px 12px;background:#fff;box-shadow:0 4px 20px #17203315;border-radius:8px;font-size:.8125rem;line-height:1.5;z-index:3}
+@media(max-width:760px){.hero{padding-bottom:30px}.live-map-window>.demo-topbar{padding:9px 12px;gap:8px}.live-map-window>.demo-topbar .demo-breadcrumb{font-size:.8125rem}.live-map-window>.demo-topbar .mini-brand{display:none}.tour-controls button{font-size:.75rem;padding:9px}.live-map-window>.demo-topbar .icon-button{width:30px;height:30px;flex-shrink:0}}
+@media(max-width:390px){.hero h1{font-size:2.2rem}}
