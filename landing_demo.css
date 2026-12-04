@@ -1,4 +1,8 @@
 /* Live viewer replaces the illustrative hero demo. Independent of app styles. */
+.site-header .nav-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.site-header .nav-wrap>.brand{grid-column:1;justify-self:start}
+.site-header .nav-wrap>nav{grid-column:2;margin-left:0;justify-self:center}
+.site-header .nav-wrap>#openModalBtn{grid-column:3;justify-self:end}
 .hero h1 .hero-first{color:var(--ink,#0f172a)}
 .hero-copy{max-width:830px;margin-inline:auto;text-wrap:pretty}
 .hero-actions{margin-top:28px}
@@ -18,23 +22,23 @@
 .tour-controls .tour-gamepad{width:44px;height:28px;flex:0 0 44px;overflow:visible;fill:none;stroke:none}
 .tour-controls .tour-play-icon{display:none;width:44px;height:28px;flex:0 0 44px;fill:#fff;stroke:#11182c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .tour-play-icon path{fill:#ff824d;stroke:none}
-.tour-controls:not([data-state=running]) .tour-gamepad{display:none}
-.tour-controls:not([data-state=running]) .tour-play-icon{display:block}
+.tour-controls:not([data-action=try]) .tour-gamepad{display:none}
+.tour-controls:not([data-action=try]) .tour-play-icon{display:block}
 .tour-gamepad-shell,.tour-gamepad-pad{fill:#fff;stroke:#11182c;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
 .tour-gamepad-pad,.tour-gamepad-key{transform-box:fill-box;transform-origin:center}
-.tour-controls[data-state=running] .tour-gamepad-pad{animation:tour-pad-press 4.8s ease-in-out infinite}
-.tour-controls[data-state=running] .tour-gamepad-key-top{animation:tour-key-press 4.8s ease-in-out infinite}
-.tour-controls[data-state=running] .tour-gamepad-key-right{animation:tour-key-press 4.8s .2s ease-in-out infinite}
+.tour-controls[data-action=try] .tour-gamepad-pad{animation:tour-pad-press 4.8s ease-in-out infinite}
+.tour-controls[data-action=try] .tour-gamepad-key-top{animation:tour-key-press 4.8s ease-in-out infinite}
+.tour-controls[data-action=try] .tour-gamepad-key-right{animation:tour-key-press 4.8s .2s ease-in-out infinite}
 @keyframes tour-pad-press{0%,9%,24%,100%{transform:scale(1);fill:#fff}15%{transform:scale(.9);fill:#e8ebf5}}
 @keyframes tour-key-press{0%,26%,43%,100%{transform:scale(1);filter:brightness(1)}32%{transform:scale(.8);filter:brightness(1.18)}}
 @media(prefers-reduced-motion:reduce){.tour-controls .tour-gamepad-pad,.tour-controls .tour-gamepad-key{animation:none!important}}
 .tour-notice{position:absolute;right:0;top:calc(100% + 8px);width:220px;padding:10px 12px;background:#fff;box-shadow:0 4px 20px #17203315;border-radius:8px;font-size:.8125rem;line-height:1.5;z-index:3}
-.live-map-window>.demo-topbar #live-map-fullscreen{grid-column:3;justify-self:start;margin:0;width:36px;height:36px;border:0;border-radius:10px;background:#f5f6fa;color:#43516a;display:grid;place-items:center;transition:background 160ms ease,color 160ms ease}
+.live-map-window>.demo-topbar #live-map-fullscreen{grid-column:3;justify-self:end;margin:0;width:36px;height:36px;border:0;border-radius:10px;background:#f5f6fa;color:#43516a;display:grid;place-items:center;transition:background 160ms ease,color 160ms ease}
 .live-map-window>.demo-topbar #live-map-fullscreen svg{width:18px;height:18px;stroke-width:1.7}
 .live-map-window>.demo-topbar #live-map-fullscreen:hover{background:#eceef5;color:#202c43}
 .live-map-window>.demo-topbar #live-map-fullscreen:focus-visible{outline:2px solid #ff6a3c;outline-offset:3px}
 #live-map-fullscreen .fullscreen-collapse,#live-map-fullscreen[aria-pressed=true] .fullscreen-expand{display:none}
 #live-map-fullscreen[aria-pressed=true] .fullscreen-collapse{display:block}
 @media(max-width:760px){.hero{padding-bottom:30px}}
-@media(max-width:560px){.live-map-window>.demo-topbar{display:flex;justify-content:center;padding:7px 8px;gap:6px;min-height:56px}.tour-controls button{min-width:0;min-height:40px;font-size:15px;padding:5px 12px 5px 8px;gap:6px}.tour-controls .tour-gamepad,.tour-controls .tour-play-icon{width:38px;height:26px;flex-basis:38px}.live-map-window>.demo-topbar #live-map-fullscreen{width:36px;height:36px;flex:0 0 36px}}
+@media(max-width:560px){.live-map-window>.demo-topbar{grid-template-columns:minmax(36px,1fr) minmax(0,auto) minmax(36px,1fr);padding:7px 8px;gap:6px;min-height:56px}.tour-controls button{min-width:0;max-width:100%;min-height:40px;font-size:15px;padding:5px 12px 5px 8px;gap:6px;white-space:normal;text-wrap:balance}.tour-controls .tour-gamepad,.tour-controls .tour-play-icon{width:38px;height:26px;flex-basis:38px}.live-map-window>.demo-topbar #live-map-fullscreen{width:36px;height:36px}}
 @media(max-width:390px){.hero h1{font-size:2.2rem}.tour-controls button{font-size:14px;padding-inline:8px}.tour-controls .tour-gamepad,.tour-controls .tour-play-icon{width:34px;flex-basis:34px}}

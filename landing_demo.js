@@ -69,22 +69,37 @@ function initializeGuestViewer() {
   document.addEventListener('fullscreenchange', updateFullscreenControl);
   updateFullscreenControl();
   let lastTour = null;
+  let manualRequested = false;
   const sendControl = action => demoFrame?.contentWindow?.postMessage({type:'sotiio:demo:control',action}, viewerAddress.origin);
-  tourButton.addEventListener('click', () => sendControl(lastTour?.state === 'running' ? 'stop' : 'replay'));
-  function renderTour(data) {
-    if (!data.ready) return;
+  tourButton.addEventListener('click', () => {
+    if (controls.dataset.action === 'try') {
+      // Remember an early click even before the iframe's listener exists.
+      manualRequested = true;
+      sendControl('stop');
+      renderTour();
+      reportDemoVisibility();
+    } else if (lastTour?.ready) {
+      manualRequested = false;
+      reportDemoVisibility();
+      sendControl('replay');
+    }
+  });
+  function renderTour(data = lastTour) {
     lastTour = data;
     const en = /^en/i.test(window.SotiioLandingI18n?.lang || document.documentElement.lang || '');
-    const running = data.state === 'running';
-    controls.hidden = false; controls.dataset.state = data.state;
-    tourLabel.textContent = running ? (en ? 'Try it yourself' : 'Попробовать самому') :
+    const takeOver = !manualRequested && (!data || data.state === 'waiting' || data.state === 'running');
+    controls.hidden = !VIEWER_DEMO || state === 'error';
+    controls.dataset.state = data?.state || 'waiting';
+    controls.dataset.action = takeOver ? 'try' : 'replay';
+    tourLabel.textContent = takeOver ? (en ? 'Try it yourself' : 'Попробовать самому') :
       (en ? 'Watch the demo' : 'Смотреть ДЕМО');
-    tourButton.disabled = data.state === 'unavailable';
-    tourNotice.textContent = data.notice || ''; tourNotice.hidden = !data.notice;
-    if (data.mapTitle) {
+    tourButton.disabled = data?.state === 'unavailable' || (!takeOver && !data?.ready);
+    tourNotice.textContent = data?.notice || ''; tourNotice.hidden = !data?.notice;
+    if (data?.mapTitle) {
       if (demoFrame) demoFrame.title = data.mapTitle;
     }
   }
+  renderTour();
 
   function sizeViewerFrame(frame = demoFrame) {
     if (!frame) return;
@@ -97,7 +112,7 @@ function initializeGuestViewer() {
   function reportDemoVisibility() {
     if (!VIEWER_DEMO || !demoFrame?.contentWindow) return;
     demoFrame.contentWindow.postMessage({
-      type: 'sotiio:demo:visibility', externalUi: true, visible: demoVisible && !document.hidden,
+      type: 'sotiio:demo:visibility', externalUi: true, visible: demoVisible && !document.hidden && !manualRequested,
       lang: window.SotiioLandingI18n?.lang || document.documentElement.lang || 'ru'
     }, viewerAddress.origin);
   }
@@ -136,7 +151,10 @@ function initializeGuestViewer() {
     if (data?.type === 'sotiio:demo:status') { renderTour(data); return; }
     if (data?.type === 'sotiio:demo:map-ready') { finishViewerLoad(); scheduleDemoLayout(); return; }
     if (data?.type === 'sotiio:demo:map-error') { if (!lastTour?.ready) showFailure('viewer'); return; }
-    if (data?.type === 'sotiio:demo:ready') { reportDemoVisibility(); return; }
+    if (data?.type === 'sotiio:demo:ready') {
+      if (manualRequested) sendControl('stop');
+      reportDemoVisibility(); return;
+    }
   });
   document.addEventListener('visibilitychange', reportDemoVisibility);
   document.addEventListener('fullscreenchange', scheduleDemoLayout);
