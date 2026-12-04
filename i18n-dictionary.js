@@ -7,11 +7,11 @@ window.SOTIIO_I18N = [
     "text": [
       {
         "lang": "Russian",
-        "value": "SOTIIO — знания в целой картине"
+        "value": "SOTIIO | Визуальная база знаний"
       },
       {
         "lang": "English",
-        "value": "SOTIIO — see knowledge as a whole"
+        "value": "SOTIIO | Visual knowledge base"
       }
     ]
   },
@@ -870,11 +870,11 @@ window.SOTIIO_I18N = [
     "text": [
       {
         "lang": "Russian",
-        "value": "SOTIIO — знания в целой картине"
+        "value": "SOTIIO | Визуальная база знаний"
       },
       {
         "lang": "English",
-        "value": "SOTIIO — see knowledge as a whole"
+        "value": "SOTIIO | Visual knowledge base"
       }
     ]
   },
@@ -6837,6 +6837,36 @@ window.SOTIIO_I18N = [
       {
         "lang": "English",
         "value": "Interactive map"
+      }
+    ]
+  },
+  {
+    "key": "landing.hero.demo.cta",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Смотреть ДЕМО"
+      },
+      {
+        "lang": "English",
+        "value": "Watch the demo"
+      }
+    ]
+  },
+  {
+    "key": "landing.hero.demo.note",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Попробуйте сами - как это работает"
+      },
+      {
+        "lang": "English",
+        "value": "Try it yourself and see how it works."
       }
     ]
   }

@@ -6,7 +6,7 @@
   <meta content="SOTIIO — визуальная база знаний. Общая картина, содержание каждого элемента и связи на одной карте." name="description"/>
   <meta content="#f4f5fb" name="theme-color"/>
   <title>
-   SOTIIO — знания в целой картине
+   SOTIIO | Визуальная база знаний
   </title>
   <link href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpolygon%20points%3D%2215.972%2C19.975%2015.972%2C28.025%209.000%2C32.050%202.028%2C28.025%202.028%2C19.975%209.000%2C15.950%22%20fill%3D%22%23de5e61%22%20stroke%3D%22none%22%2F%3E%3Cpolygon%20points%3D%2223.472%2C6.985%2023.472%2C15.035%2016.500%2C19.060%209.528%2C15.035%209.528%2C6.985%2016.500%2C2.960%22%20fill%3D%22%23d99272%22%20stroke%3D%22none%22%2F%3E%3Cpolygon%20points%3D%2238.472%2C6.985%2038.472%2C15.035%2031.500%2C19.060%2024.528%2C15.035%2024.528%2C6.985%2031.500%2C2.960%22%20fill%3D%22%23cfbd8c%22%20stroke%3D%22none%22%2F%3E%3Cpolygon%20points%3D%2245.972%2C19.975%2045.972%2C28.025%2039.000%2C32.050%2032.028%2C28.025%2032.028%2C19.975%2039.000%2C15.950%22%20fill%3D%22%2364c1b8%22%20stroke%3D%22none%22%2F%3E%3Cpolygon%20points%3D%2238.472%2C32.965%2038.472%2C41.015%2031.500%2C45.040%2024.528%2C41.015%2024.528%2C32.965%2031.500%2C28.940%22%20fill%3D%22%2358809c%22%20stroke%3D%22none%22%2F%3E%3Cpolygon%20points%3D%2223.472%2C32.965%2023.472%2C41.015%2016.500%2C45.040%209.528%2C41.015%209.528%2C32.965%2016.500%2C28.940%22%20fill%3D%22%237a799f%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E" rel="icon"/>
   <style>
@@ -251,9 +251,12 @@ html{scroll-snap-type:y proximity;scroll-padding-top:var(--demo-safe-top,106px);
 
 @media(prefers-reduced-motion:reduce){.guest-demo-placeholder>svg{animation:none!important}}
 </style>
- <link rel="stylesheet" href="landing_demo.css">
+ <link rel="stylesheet" href="landing_demo.css?v=20261204-cta-soft">
   <!-- SOTIIO HERO SOURCES BEGIN -->
   <style id="sotiio-hero-sources-style">
+   :root{--sotiio-brand-weight:650;--sotiio-brand-tracking:.015em}
+   .brand,.hero-sources-wordmark{font-family:var(--font);font-weight:var(--sotiio-brand-weight);letter-spacing:var(--sotiio-brand-tracking)}
+   .hero-sources-wordmark{font-size:72px;fill:var(--ink);stroke:none}
    .hero-sources-media{width:100%;margin:8px 0 12px;padding:0;border:0;background:none;box-shadow:none}
    .hero-sources-media svg{display:block;width:100%;height:auto;fill:none;stroke:none;background:none;border:0;box-shadow:none}
    .hero{padding-top:clamp(20px,3svh,36px);padding-bottom:20px}
@@ -273,7 +276,7 @@ html{scroll-snap-type:y proximity;scroll-padding-top:var(--demo-safe-top,106px);
     .hero-copy{font-size:1rem;line-height:1.5;margin-bottom:8px}
     .hero-sources-media{margin:0 0 4px}
     .hero-actions .button{min-height:44px}
-    .hero-note{display:none}
+    .hero-note{display:block}
    }
    @media(max-width:760px){.hero{padding-top:28px}.hero-sources-media{margin:12px 0 20px}.hero-note{font-size:.75rem}}
   </style>
@@ -402,6 +405,7 @@ html{scroll-snap-type:y proximity;scroll-padding-top:var(--demo-safe-top,106px);
       <defs>
        <mask id="hero-corner-cleanup" maskUnits="userSpaceOnUse" x="0" y="0" width="2170" height="725">
         <rect x="0" y="0" width="2170" height="725" fill="white"/>
+        <rect x="1804" y="297" width="264" height="88" fill="black"/>
         <path d="M1618 216h70v60h-70z M2016 216h70v62h-70z M1620 401h70v57h-70z M2016 400h70v58h-70z" fill="black"/>
        </mask>
       </defs>
@@ -410,13 +414,14 @@ html{scroll-snap-type:y proximity;scroll-padding-top:var(--demo-safe-top,106px);
        <path d="M1632 264V246Q1632 232 1646 232H1673" stroke="#ff6a3c"/>
        <path d="M2030 232H2052Q2067 232 2067 247V264 M1632 410V427Q1632 442 1648 442H1674 M2030 442H2052Q2067 442 2067 427V410" stroke="#f7bda8"/>
       </g>
+      <text class="hero-sources-wordmark" x="1808" y="365" aria-hidden="true">SOTIIO</text>
      </svg>
     </figure>
     <!-- SOTIIO HERO SOURCES END -->
     <div class="hero-actions">
-     <a class="button button-dark" href="#live-map" data-i18n="landing.hero.demo.cta">Посмотреть демо</a>
+     <a class="button button-dark" href="#live-map" data-i18n="landing.hero.demo.cta">Смотреть ДЕМО</a>
     </div>
-    <p class="hero-note" data-i18n="landing.hero.demo.note">Ниже — живая карта. Исследуйте без регистрации.</p>
+    <p class="hero-note" data-i18n="landing.hero.demo.note">Попробуйте сами - как это работает</p>
    </section>
    <section class="live-map-section section-wrap" id="live-map" data-demo-map-id="582020290626" data-demo-node-id="L4-1-01-01" data-demo-relation-id="L4-1-03-01" data-demo-search-names='["Наташа","Пьер"]' data-demo-search-meta='["любовь","свобода"]' aria-labelledby="live-map-title">
     <div class="live-map-heading">
@@ -425,13 +430,8 @@ html{scroll-snap-type:y proximity;scroll-padding-top:var(--demo-safe-top,106px);
     </div>
     <div class="live-map-window">
      <div class="demo-topbar">
-      <div class="demo-breadcrumb">
-       <span class="mini-brand" aria-hidden="true">s</span>
-       <strong data-i18n="landing.demo.live.current_title">Интерактивная карта</strong>
-      </div>
-      <span class="demo-label" data-i18n="landing.demo.live.guest_label">Просмотр карты</span>
       <button class="icon-button" id="live-map-fullscreen" type="button" aria-label="Развернуть карту" data-i18n-aria-label="landing.demo.live.fullscreen">
-       <svg aria-hidden="true"><use href="#i-expand"></use></svg>
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fullscreen-expand" d="M8 3H3v5M3 3l6 6M16 3h5v5M21 3l-6 6M3 16v5h5M3 21l6-6M21 16v5h-5M21 21l-6-6"/><path class="fullscreen-collapse" d="M3 9h6V3M9 9 3 3M15 3v6h6M15 9l6-6M3 15h6v6M9 15l-6 6M15 21v-6h6M15 15l6 6"/></svg>
       </button>
      </div>
      <div class="live-map-body">
@@ -1370,7 +1370,7 @@ html{scroll-snap-type:y proximity;scroll-padding-top:var(--demo-safe-top,106px);
     </div>
    </div>
   </dialog>
-  <script src="i18n-dictionary.js?v=20261202-hero-flow">
+  <script src="i18n-dictionary.js?v=20261204-controls">
   </script>
   <script src="i18n-landing.js?v=20261128-2">
   </script>
@@ -1558,6 +1558,6 @@ if (document.readyState === 'loading') {
   initializeLandingDemo();
 }
   </script>
-  <script src="landing_demo.js"></script>
+  <script src="landing_demo.js?v=20261204-cta-soft"></script>
  </body>
 </html>

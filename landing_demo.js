@@ -41,10 +41,33 @@ function initializeGuestViewer() {
 
   const controls = document.createElement('div');
   controls.className = 'tour-controls'; controls.hidden = true;
-  controls.innerHTML = `<button type="button" data-tour="toggle"></button><span class="tour-notice" role="status" aria-live="polite" hidden></span>`;
+  controls.innerHTML = `<button type="button" data-tour="toggle">
+    <svg class="tour-gamepad" viewBox="0 0 100 64" aria-hidden="true" focusable="false">
+      <path class="tour-gamepad-shell" d="M49 14C35 14 33 6 24 8C13 10 6 29 5 43C4 53 8 59 17 59C26 59 30 47 36 47H63C70 47 74 59 83 59C92 59 96 53 95 43C93 28 86 10 77 8C67 5 63 14 49 14Z"/>
+      <path class="tour-gamepad-pad" d="M27 21H33V28H40V34H33V41H27V34H20V28H27Z"/>
+      <path class="tour-gamepad-key tour-gamepad-key-top" fill="#ff824d" d="m71 16 4 2.3v4.6L71 25l-4-2.1v-4.6Z"/>
+      <path class="tour-gamepad-key" fill="#a4dcd7" d="m61 25 4 2.3v4.6L61 34l-4-2.1v-4.6Z"/>
+      <path class="tour-gamepad-key tour-gamepad-key-right" fill="#b6a9e5" d="m81 25 4 2.3v4.6L81 34l-4-2.1v-4.6Z"/>
+      <path class="tour-gamepad-key" fill="#5dbfb4" d="m71 34 4 2.3v4.6L71 43l-4-2.1v-4.6Z"/>
+    </svg>
+    <svg class="tour-play-icon" viewBox="0 0 100 64" aria-hidden="true" focusable="false"><circle cx="50" cy="32" r="24"/><path d="m44 20 18 12-18 12Z"/></svg>
+    <span class="tour-button-label"></span>
+  </button><span class="tour-notice" role="status" aria-live="polite" hidden></span>`;
   panel.querySelector('.demo-topbar').insertBefore(controls, document.getElementById('live-map-fullscreen'));
   const tourButton = controls.querySelector('button'), tourNotice = controls.querySelector('.tour-notice');
-  const mapHeading = panel.querySelector('.demo-breadcrumb strong');
+  const tourLabel = controls.querySelector('.tour-button-label');
+  const fullscreenButton = document.getElementById('live-map-fullscreen');
+  function updateFullscreenControl() {
+    const expanded = document.fullscreenElement === panel;
+    const en = /^en/i.test(window.SotiioLandingI18n?.lang || document.documentElement.lang || '');
+    const label = expanded ? (en ? 'Exit full screen' : 'Выйти из полноэкранного режима') :
+      t('landing.demo.live.fullscreen', en ? 'Expand the map' : 'Развернуть карту');
+    fullscreenButton.setAttribute('aria-label', label);
+    fullscreenButton.setAttribute('aria-pressed', String(expanded));
+    fullscreenButton.title = label;
+  }
+  document.addEventListener('fullscreenchange', updateFullscreenControl);
+  updateFullscreenControl();
   let lastTour = null;
   const sendControl = action => demoFrame?.contentWindow?.postMessage({type:'sotiio:demo:control',action}, viewerAddress.origin);
   tourButton.addEventListener('click', () => sendControl(lastTour?.state === 'running' ? 'stop' : 'replay'));
@@ -54,12 +77,11 @@ function initializeGuestViewer() {
     const en = /^en/i.test(window.SotiioLandingI18n?.lang || document.documentElement.lang || '');
     const running = data.state === 'running';
     controls.hidden = false; controls.dataset.state = data.state;
-    tourButton.textContent = running ? (en ? 'Explore on my own' : 'Исследовать самому') :
-      data.started ? (en ? 'Replay tour' : 'Повторить показ') : (en ? 'Take a quick tour' : 'Посмотреть обзор');
+    tourLabel.textContent = running ? (en ? 'Try it yourself' : 'Попробовать самому') :
+      (en ? 'Watch the demo' : 'Смотреть ДЕМО');
     tourButton.disabled = data.state === 'unavailable';
     tourNotice.textContent = data.notice || ''; tourNotice.hidden = !data.notice;
     if (data.mapTitle) {
-      mapHeading.removeAttribute('data-i18n'); mapHeading.textContent = data.mapTitle;
       if (demoFrame) demoFrame.title = data.mapTitle;
     }
   }

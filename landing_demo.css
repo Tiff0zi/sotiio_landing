@@ -6,18 +6,35 @@
 .live-map-section{padding-top:0;margin-top:0}
 .live-map-heading{display:none}
 .live-map-window{border:0;box-shadow:0 0 0 1px #0f172a06,0 18px 64px -32px #23375430;border-radius:16px}
-.live-map-window>.demo-topbar{height:58px;border-bottom:1px solid #f1f2f6;padding-inline:24px}
+.live-map-window>.demo-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:76px;height:auto;padding:10px 20px;gap:12px;border-bottom:1px solid #f1f2f6;box-sizing:border-box}
 .live-map-body{background:#fff}
-.live-map-window>.demo-topbar{min-height:58px;height:auto;box-sizing:border-box;padding:10px 20px;gap:12px}
-.live-map-window>.demo-topbar .demo-breadcrumb{min-width:0;flex:1}
-.live-map-window>.demo-topbar .demo-breadcrumb strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.live-map-window>.demo-topbar .demo-label{display:none}
-.tour-controls{position:relative;flex-shrink:0}
+.tour-controls{position:relative;grid-column:2;min-width:0}
 .tour-controls[hidden],.tour-controls [hidden]{display:none!important}
-.tour-controls button{display:block;border:0;border-radius:8px;padding:9px 12px;font-family:inherit;font-size:.8125rem;font-weight:500;line-height:1.35;background:#f5f6fa;color:#344054;cursor:pointer;white-space:nowrap}
-.tour-controls button:hover{background:#eceef6}
+.tour-controls button{display:flex;align-items:center;justify-content:center;gap:14px;min-width:326px;min-height:56px;border:1px solid #e7e8ef;border-radius:999px;padding:5px 24px 5px 18px;font-family:var(--font);font-size:20px;font-weight:500;letter-spacing:normal;line-height:1.4;background:#fff;color:#7a8497;cursor:pointer;white-space:nowrap;transition:background 160ms ease,border-color 160ms ease,box-shadow 160ms ease}
+.tour-controls button:hover{background:#fffdfb;border-color:#f0d4c8;box-shadow:0 3px 12px #17203308}
+.tour-controls button:active{background:#fcf6f1}
 .tour-controls button:focus-visible{outline:2px solid #ff6a3c;outline-offset:3px}
 .tour-controls button:disabled{opacity:.5;cursor:default}
+.tour-controls .tour-gamepad{width:66px;height:44px;flex:0 0 66px;overflow:visible;fill:none;stroke:none}
+.tour-controls .tour-play-icon{display:none;width:66px;height:44px;flex:0 0 66px;fill:#fff;stroke:#11182c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tour-play-icon path{fill:#ff824d;stroke:none}
+.tour-controls:not([data-state=running]) .tour-gamepad{display:none}
+.tour-controls:not([data-state=running]) .tour-play-icon{display:block}
+.tour-gamepad-shell,.tour-gamepad-pad{fill:#fff;stroke:#11182c;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.tour-gamepad-pad,.tour-gamepad-key{transform-box:fill-box;transform-origin:center}
+.tour-controls[data-state=running] .tour-gamepad-pad{animation:tour-pad-press 4.8s ease-in-out infinite}
+.tour-controls[data-state=running] .tour-gamepad-key-top{animation:tour-key-press 4.8s ease-in-out infinite}
+.tour-controls[data-state=running] .tour-gamepad-key-right{animation:tour-key-press 4.8s .2s ease-in-out infinite}
+@keyframes tour-pad-press{0%,9%,24%,100%{transform:scale(1);fill:#fff}15%{transform:scale(.9);fill:#e8ebf5}}
+@keyframes tour-key-press{0%,26%,43%,100%{transform:scale(1);filter:brightness(1)}32%{transform:scale(.8);filter:brightness(1.18)}}
+@media(prefers-reduced-motion:reduce){.tour-controls .tour-gamepad-pad,.tour-controls .tour-gamepad-key{animation:none!important}}
 .tour-notice{position:absolute;right:0;top:calc(100% + 8px);width:220px;padding:10px 12px;background:#fff;box-shadow:0 4px 20px #17203315;border-radius:8px;font-size:.8125rem;line-height:1.5;z-index:3}
-@media(max-width:760px){.hero{padding-bottom:30px}.live-map-window>.demo-topbar{padding:9px 12px;gap:8px}.live-map-window>.demo-topbar .demo-breadcrumb{font-size:.8125rem}.live-map-window>.demo-topbar .mini-brand{display:none}.tour-controls button{font-size:.75rem;padding:9px}.live-map-window>.demo-topbar .icon-button{width:30px;height:30px;flex-shrink:0}}
+.live-map-window>.demo-topbar #live-map-fullscreen{grid-column:3;justify-self:start;margin:0;width:48px;height:48px;border:0;border-radius:10px;background:#f5f6fa;color:#43516a;display:grid;place-items:center;transition:background 160ms ease,color 160ms ease}
+.live-map-window>.demo-topbar #live-map-fullscreen svg{width:24px;height:24px;stroke-width:1.7}
+.live-map-window>.demo-topbar #live-map-fullscreen:hover{background:#eceef5;color:#202c43}
+.live-map-window>.demo-topbar #live-map-fullscreen:focus-visible{outline:2px solid #ff6a3c;outline-offset:3px}
+#live-map-fullscreen .fullscreen-collapse,#live-map-fullscreen[aria-pressed=true] .fullscreen-expand{display:none}
+#live-map-fullscreen[aria-pressed=true] .fullscreen-collapse{display:block}
+@media(max-width:760px){.hero{padding-bottom:30px}}
+@media(max-width:560px){.live-map-window>.demo-topbar{display:flex;justify-content:center;padding:10px;gap:8px;min-height:72px}.tour-controls button{min-width:0;min-height:48px;font-size:16px;padding:5px 14px 5px 10px;gap:9px}.tour-controls .tour-gamepad,.tour-controls .tour-play-icon{width:46px;height:34px;flex-basis:46px}.live-map-window>.demo-topbar #live-map-fullscreen{width:42px;height:42px;flex:0 0 42px}}
 @media(max-width:390px){.hero h1{font-size:2.2rem}}
