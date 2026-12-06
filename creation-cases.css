@@ -4,7 +4,7 @@
   margin-top: clamp(36px, 5vw, 74px);
   background: var(--surface);
   scroll-margin-top: 82px;
-  scroll-snap-align: start;
+  
 }
 .uc-intro { padding-block: clamp(30px, 4.2vw, 64px) clamp(24px, 3vw, 46px) }
 .uc-cover {
@@ -84,7 +84,7 @@
   .uc-path { gap: 7px }
   .uc-path-symbol svg { width: 19px; height: 21px }
 }
-.uc-case{padding:88px 0;scroll-margin-top:94px;scroll-snap-align:start}
+.uc-case{padding:88px 0;scroll-margin-top:94px;}
 .uc-case:nth-of-type(even){background:#eceff7}
 .uc-case:nth-of-type(odd){background:#f4f5fb}
 .uc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:78px}

@@ -876,11 +876,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Своя методика"
+        "value": "Всё в голове"
       },
       {
         "lang": "English",
-        "value": "Your methodology"
+        "value": "It’s all in my head"
       }
     ]
   },
@@ -891,11 +891,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Только тема"
+        "value": "Только идея"
       },
       {
         "lang": "English",
-        "value": "Just a topic"
+        "value": "Just an idea"
       }
     ]
   },
@@ -906,11 +906,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Свой ИИ-агент"
+        "value": "Есть свой ИИ-агент"
       },
       {
         "lang": "English",
-        "value": "Your own AI agent"
+        "value": "I have an AI agent"
       }
     ]
   },
@@ -921,11 +921,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Готовые документы"
+        "value": "Знания в Word"
       },
       {
         "lang": "English",
-        "value": "Existing documents"
+        "value": "Knowledge in Word"
       }
     ]
   },
@@ -936,11 +936,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Разные источники"
+        "value": "Знания разбросаны"
       },
       {
         "lang": "English",
-        "value": "Different sources"
+        "value": "Scattered knowledge"
       }
     ]
   },
@@ -951,11 +951,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "База знаний"
+        "value": "Уже есть база знаний"
       },
       {
         "lang": "English",
-        "value": "An existing knowledge base"
+        "value": "I have a knowledge base"
       }
     ]
   },
@@ -966,11 +966,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Своя методика"
+        "value": "Всё в голове"
       },
       {
         "lang": "English",
-        "value": "Your methodology"
+        "value": "It’s all in my head"
       }
     ]
   },
@@ -1011,11 +1011,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Только тема"
+        "value": "Только идея"
       },
       {
         "lang": "English",
-        "value": "Just a topic"
+        "value": "Just an idea"
       }
     ]
   },
@@ -1056,11 +1056,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Свой ИИ-агент"
+        "value": "Есть свой ИИ-агент"
       },
       {
         "lang": "English",
-        "value": "Your own AI agent"
+        "value": "I have an AI agent"
       }
     ]
   },
@@ -1101,11 +1101,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Готовые документы"
+        "value": "Знания в Word"
       },
       {
         "lang": "English",
-        "value": "Existing documents"
+        "value": "Knowledge in Word"
       }
     ]
   },
@@ -1146,11 +1146,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Разные источники"
+        "value": "Знания разбросаны"
       },
       {
         "lang": "English",
-        "value": "Different sources"
+        "value": "Scattered knowledge"
       }
     ]
   },
@@ -1191,11 +1191,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "База знаний"
+        "value": "Уже есть база знаний"
       },
       {
         "lang": "English",
-        "value": "An existing knowledge base"
+        "value": "I have a knowledge base"
       }
     ]
   },
