@@ -9,6 +9,8 @@
   };
 
   function getPreferredLangName() {
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    if (requested && LANG_MAP[requested]) return LANG_MAP[requested];
     const browserLangs = navigator.languages && navigator.languages.length
       ? navigator.languages
       : [navigator.language || "en"];

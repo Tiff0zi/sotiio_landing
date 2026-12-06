@@ -1086,11 +1086,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Подключи к нему SOTIIO через MCP. После этого поручай агенту создавать карту и менять её прямо из вашего диалога."
+        "value": "Подключи SOTIIO к своему ИИ-агенту через MCP. Проси его создавать карты, дополнять содержание и менять связи — в привычном диалоге."
       },
       {
         "lang": "English",
-        "value": "Connect SOTIIO to your agent through MCP. Then ask it to create and update the map right from your conversation."
+        "value": "Connect SOTIIO to your AI agent through MCP. Ask it to create maps, add content and update links, all in your usual conversation."
       }
     ]
   },
@@ -1176,11 +1176,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Подключи SOTIIO к своему агенту через MCP, дай ему доступ к материалам и поручи собрать из них карту."
+        "value": "Передай агенту статьи, документы и заметки. Он соберёт из них карту в SOTIIO через MCP — не придётся переносить каждый материал вручную."
       },
       {
         "lang": "English",
-        "value": "Connect SOTIIO to your agent through MCP, give it access to the material, and ask it to build a map from those sources."
+        "value": "Give your agent the articles, documents and notes. It can build a SOTIIO map from them through MCP, without you transferring each item by hand."
       }
     ]
   },
@@ -1226,6 +1226,621 @@ window.SOTIIO_I18N.push(...[
       {
         "lang": "English",
         "value": "Connect your agent to both Confluence and SOTIIO through MCP so it can help build a map of your knowledge base. Link pages to cells: the text appears in SOTIIO while staying in Confluence."
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.upload_title",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Приложить файл"
+      },
+      {
+        "lang": "English",
+        "value": "Attach a file"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.upload_formats",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Доступные форматы: CSV, XLS, XLSX, DOC, DOCX, MD, HTML"
+      },
+      {
+        "lang": "English",
+        "value": "Supported formats: CSV, XLS, XLSX, DOC, DOCX, MD, HTML"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.drop",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Перетащите файл сюда"
+      },
+      {
+        "lang": "English",
+        "value": "Drag a file here"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.drop_hint",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "…или используйте «Выбрать файл»"
+      },
+      {
+        "lang": "English",
+        "value": "…or use “Choose file”"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.examples",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Примеры:"
+      },
+      {
+        "lang": "English",
+        "value": "Examples:"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.cancel",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Отмена"
+      },
+      {
+        "lang": "English",
+        "value": "Cancel"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.choose_file",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Выбрать файл"
+      },
+      {
+        "lang": "English",
+        "value": "Choose file"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.figure_document",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Окно загрузки файла в SOTIIO"
+      },
+      {
+        "lang": "English",
+        "value": "SOTIIO file upload dialog"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.create_title",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Создать карту"
+      },
+      {
+        "lang": "English",
+        "value": "Create a map"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.create_hint",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Введите название и перейдите к вашей карте знаний"
+      },
+      {
+        "lang": "English",
+        "value": "Enter a name to start your knowledge map"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.topic",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Квантовая физика"
+      },
+      {
+        "lang": "English",
+        "value": "Quantum physics"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.create",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Создать"
+      },
+      {
+        "lang": "English",
+        "value": "Create"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.figure_manual",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Создание карты с выключенным AI"
+      },
+      {
+        "lang": "English",
+        "value": "Create a map with AI turned off"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.progress_label",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Создание карты"
+      },
+      {
+        "lang": "English",
+        "value": "Creating your map"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.progress_title",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Подготовка карты к выводу в интерфейс"
+      },
+      {
+        "lang": "English",
+        "value": "Preparing your map for display"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.progress_hint",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Ваша карта почти готова, осталось немного подождать"
+      },
+      {
+        "lang": "English",
+        "value": "Your map is almost ready. Just a moment more."
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.progress_topic",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Тема карты определена"
+      },
+      {
+        "lang": "English",
+        "value": "Map topic defined"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.progress_categories",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "6 основных категорий определено"
+      },
+      {
+        "lang": "English",
+        "value": "6 main categories identified"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.progress_groups",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "31 группа создана"
+      },
+      {
+        "lang": "English",
+        "value": "31 groups created"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.progress_render",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Подготовка карты к выводу в интерфейс"
+      },
+      {
+        "lang": "English",
+        "value": "Preparing your map for display"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.figure_auto",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Создание карты с AI и ход подготовки"
+      },
+      {
+        "lang": "English",
+        "value": "Create a map with AI and follow its progress"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.wiki_title",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Внешние базы знаний"
+      },
+      {
+        "lang": "English",
+        "value": "External knowledge bases"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.wiki_hint",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Confluence, Notion и иные wiki"
+      },
+      {
+        "lang": "English",
+        "value": "Confluence, Notion and other wikis"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.connected",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Подключено"
+      },
+      {
+        "lang": "English",
+        "value": "Connected"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.additional",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Дополнительно"
+      },
+      {
+        "lang": "English",
+        "value": "Add another"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.no_sources",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Нет доступных источников для подключения"
+      },
+      {
+        "lang": "English",
+        "value": "No additional sources available."
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.figure_wiki",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Внешние базы знаний в настройках SOTIIO"
+      },
+      {
+        "lang": "English",
+        "value": "External knowledge bases in SOTIIO settings"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.source_task_label",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Задача для агента"
+      },
+      {
+        "lang": "English",
+        "value": "A task for your agent"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.source_task",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Собери карту по этим материалам: статье, методике продаж и заметкам со встречи."
+      },
+      {
+        "lang": "English",
+        "value": "Build a map from these materials: the article, the sales guide and the meeting notes."
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.mcp_title",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Подключение MCP"
+      },
+      {
+        "lang": "English",
+        "value": "MCP connection"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.mcp_hint",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Подключайте ИИ-приложения с помощью личного токена"
+      },
+      {
+        "lang": "English",
+        "value": "Connect AI applications using your personal token"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.mcp_instructions",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Добавьте URL сервера в настройках MCP вашего ИИ-приложения. В разделе Headers укажите Key и Value из полей ниже."
+      },
+      {
+        "lang": "English",
+        "value": "Add the server URL in your AI application’s MCP settings. Under Headers, enter the Key and Value from the fields below."
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.mcp_url",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "URL подключения"
+      },
+      {
+        "lang": "English",
+        "value": "Server URL"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.mcp_key",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Имя заголовка (Key)"
+      },
+      {
+        "lang": "English",
+        "value": "Header name (Key)"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.mcp_token",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Токен (Value)"
+      },
+      {
+        "lang": "English",
+        "value": "Token (Value)"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.token_hint",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Вставляйте только токен, без префикса Bearer."
+      },
+      {
+        "lang": "English",
+        "value": "Paste only the token, without the Bearer prefix."
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.token_expiry",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Без срока действия"
+      },
+      {
+        "lang": "English",
+        "value": "No expiration"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.token_delete",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Удалить токен"
+      },
+      {
+        "lang": "English",
+        "value": "Delete token"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.figure_agent",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Настройки подключения MCP в SOTIIO; токен скрыт"
+      },
+      {
+        "lang": "English",
+        "value": "SOTIIO MCP connection settings; token hidden"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.figure_sources",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Знания разбросаны"
+      },
+      {
+        "lang": "English",
+        "value": "Scattered source materials"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.connect",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Подключить"
+      },
+      {
+        "lang": "English",
+        "value": "Connect"
       }
     ]
   }
