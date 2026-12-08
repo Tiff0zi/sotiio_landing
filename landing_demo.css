@@ -8,6 +8,8 @@
 .hero-actions{margin-top:28px}
 .hero{padding-bottom:46px}
 .live-map-section{padding-top:0;margin-top:0}
+.live-map-section.section-wrap{width:calc(100% - 80px);max-width:none}
+@media(max-width:760px){.live-map-section.section-wrap{width:calc(100% - 36px)}}
 .live-map-heading{display:none}
 .live-map-window{border:0;box-shadow:0 0 0 1px #0f172a06,0 18px 64px -32px #23375430;border-radius:16px}
 .live-map-window>.demo-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:56px;height:auto;padding:7px 16px;gap:8px;border-bottom:1px solid #f1f2f6;box-sizing:border-box}
