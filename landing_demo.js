@@ -43,6 +43,7 @@ function initializeGuestViewer() {
   if (!controls) return;
   const tourButton = controls.querySelector('button'), tourNotice = controls.querySelector('.tour-notice');
   const tourLabel = controls.querySelector('.tour-button-label');
+  const tourCaption = controls.querySelector('.tour-caption');
   const fullscreenButton = document.getElementById('live-map-fullscreen');
   function updateFullscreenControl() {
     const expanded = document.fullscreenElement === panel;
@@ -94,6 +95,7 @@ function initializeGuestViewer() {
     controls.hidden = !VIEWER_DEMO || state === 'error';
     controls.dataset.state = data?.state || 'waiting';
     controls.dataset.action = takeOver ? 'try' : 'replay';
+    tourCaption.hidden = !takeOver;
     tourLabel.textContent = takeOver ? t('landing.demo.live.try_yourself', en ? 'Try it yourself' : 'Попробовать самому') :
       t('landing.hero.demo.cta', en ? 'Watch the demo' : 'Смотреть ДЕМО');
     tourButton.disabled = data?.state === 'unavailable';
