@@ -2894,5 +2894,1235 @@ window.SOTIIO_I18N.push(...[
         "value": "Example map library: list and filters"
       }
     ]
+  },
+  {
+    "key": "landing.manual_demo.topic",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Матрица компетенций"
+      },
+      {
+        "lang": "English",
+        "value": "Competency Framework"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.center_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Матрица"
+      },
+      {
+        "lang": "English",
+        "value": "Competency"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.center_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "компетен."
+      },
+      {
+        "lang": "English",
+        "value": "Framework"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.concept_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Концепция"
+      },
+      {
+        "lang": "English",
+        "value": "Framework"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.concept_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "матрицы"
+      },
+      {
+        "lang": "English",
+        "value": "concept"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.purpose_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Цель"
+      },
+      {
+        "lang": "English",
+        "value": "Purpose"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.purpose_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "и миссия"
+      },
+      {
+        "lang": "English",
+        "value": "and mission"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.employee_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Что есть"
+      },
+      {
+        "lang": "English",
+        "value": "What is"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.employee_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "сотрудник?"
+      },
+      {
+        "lang": "English",
+        "value": "an employee?"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.functional_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Функцион."
+      },
+      {
+        "lang": "English",
+        "value": "Functional"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.functional_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "матрица"
+      },
+      {
+        "lang": "English",
+        "value": "framework"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.analytical_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Аналитич."
+      },
+      {
+        "lang": "English",
+        "value": "Analytical"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.analytical_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "компетен."
+      },
+      {
+        "lang": "English",
+        "value": "competencies"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.domain_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Знания"
+      },
+      {
+        "lang": "English",
+        "value": "Knowledge"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.domain_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "предметн."
+      },
+      {
+        "lang": "English",
+        "value": "of the"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.domain_2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "области"
+      },
+      {
+        "lang": "English",
+        "value": "domain"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.problem_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Решени."
+      },
+      {
+        "lang": "English",
+        "value": "Problem"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.problem_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "проблем"
+      },
+      {
+        "lang": "English",
+        "value": "solving"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.problem_2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "и принят."
+      },
+      {
+        "lang": "English",
+        "value": "and decision"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.problem_3",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "решени."
+      },
+      {
+        "lang": "English",
+        "value": "making"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.management_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Управлен."
+      },
+      {
+        "lang": "English",
+        "value": "Management"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.management_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "матрица"
+      },
+      {
+        "lang": "English",
+        "value": "framework"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.admin_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Админист."
+      },
+      {
+        "lang": "English",
+        "value": "Admin."
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.admin_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "управлен."
+      },
+      {
+        "lang": "English",
+        "value": "management"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.resources_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Управлен."
+      },
+      {
+        "lang": "English",
+        "value": "Resource"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.resources_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "ресурсами"
+      },
+      {
+        "lang": "English",
+        "value": "mgmt."
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.functions_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Функцион."
+      },
+      {
+        "lang": "English",
+        "value": "Functional"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.functions_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "управлен."
+      },
+      {
+        "lang": "English",
+        "value": "mgmt."
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.market_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Рыночные"
+      },
+      {
+        "lang": "English",
+        "value": "Market"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.market_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "аналоги"
+      },
+      {
+        "lang": "English",
+        "value": "references"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.iiba_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "IIBA"
+      },
+      {
+        "lang": "English",
+        "value": "IIBA"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.ministry_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Минтруд"
+      },
+      {
+        "lang": "English",
+        "value": "Ministry"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.ministry_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "России"
+      },
+      {
+        "lang": "English",
+        "value": "of Labour"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.babok_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "BABOK"
+      },
+      {
+        "lang": "English",
+        "value": "BABOK"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.poa_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "POA"
+      },
+      {
+        "lang": "English",
+        "value": "POA"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.standard1_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Проф."
+      },
+      {
+        "lang": "English",
+        "value": "Professional"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.standard1_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "стандарт"
+      },
+      {
+        "lang": "English",
+        "value": "standard"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.standard1_2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "559"
+      },
+      {
+        "lang": "English",
+        "value": "559"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.standard2_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Проф."
+      },
+      {
+        "lang": "English",
+        "value": "Professional"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.standard2_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "стандарт"
+      },
+      {
+        "lang": "English",
+        "value": "standard"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.standard2_2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "1204"
+      },
+      {
+        "lang": "English",
+        "value": "1204"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.process_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Порядок"
+      },
+      {
+        "lang": "English",
+        "value": "Application"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.process_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "применен."
+      },
+      {
+        "lang": "English",
+        "value": "process"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.hire_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Первично."
+      },
+      {
+        "lang": "English",
+        "value": "Initial"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.hire_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "прием"
+      },
+      {
+        "lang": "English",
+        "value": "hiring"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.hire_2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "на работ."
+      },
+      {
+        "lang": "English",
+        "value": "assessment"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.development_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Планир."
+      },
+      {
+        "lang": "English",
+        "value": "Planning"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.development_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "развития"
+      },
+      {
+        "lang": "English",
+        "value": "development"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.development_2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "в течени."
+      },
+      {
+        "lang": "English",
+        "value": "throughout"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.development_3",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "года"
+      },
+      {
+        "lang": "English",
+        "value": "the year"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.self_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Само"
+      },
+      {
+        "lang": "English",
+        "value": "Self"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.self_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "- оценка"
+      },
+      {
+        "lang": "English",
+        "value": "- assessment"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.review_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Итоговая"
+      },
+      {
+        "lang": "English",
+        "value": "Final"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.review_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "аттестац."
+      },
+      {
+        "lang": "English",
+        "value": "assessment"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.plan_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "План"
+      },
+      {
+        "lang": "English",
+        "value": "Development"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.plan_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "развития"
+      },
+      {
+        "lang": "English",
+        "value": "plan"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.scoring_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Первый"
+      },
+      {
+        "lang": "English",
+        "value": "Initial"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.scoring_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "скоринг"
+      },
+      {
+        "lang": "English",
+        "value": "score"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.value_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Ценность"
+      },
+      {
+        "lang": "English",
+        "value": "Value"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.for_employee_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Для"
+      },
+      {
+        "lang": "English",
+        "value": "For"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.for_employee_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "сотрудни."
+      },
+      {
+        "lang": "English",
+        "value": "employees"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.benefits_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Плюсы"
+      },
+      {
+        "lang": "English",
+        "value": "Benefits"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.benefits_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "для"
+      },
+      {
+        "lang": "English",
+        "value": "for"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.benefits_2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "сотрудни."
+      },
+      {
+        "lang": "English",
+        "value": "employees"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.uncertainty_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Серая"
+      },
+      {
+        "lang": "English",
+        "value": "Employee"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.uncertainty_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "зона"
+      },
+      {
+        "lang": "English",
+        "value": "grey"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.uncertainty_2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "сотрудни."
+      },
+      {
+        "lang": "English",
+        "value": "areas"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.for_manager_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Для"
+      },
+      {
+        "lang": "English",
+        "value": "For"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.for_manager_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "руководи."
+      },
+      {
+        "lang": "English",
+        "value": "managers"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.manager_benefits_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Плюсы"
+      },
+      {
+        "lang": "English",
+        "value": "Benefits"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.manager_benefits_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "для"
+      },
+      {
+        "lang": "English",
+        "value": "for"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.manager_benefits_2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "руководи."
+      },
+      {
+        "lang": "English",
+        "value": "managers"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.manager_uncertainty_0",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Серая"
+      },
+      {
+        "lang": "English",
+        "value": "Management"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.manager_uncertainty_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "зона"
+      },
+      {
+        "lang": "English",
+        "value": "grey"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.manager_uncertainty_2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "руководи."
+      },
+      {
+        "lang": "English",
+        "value": "areas"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.replay",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Повторить показ"
+      },
+      {
+        "lang": "English",
+        "value": "Replay"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.add",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Добавить соту"
+      },
+      {
+        "lang": "English",
+        "value": "Add a cell"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.figure",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Ручное добавление соты в Матрицу компетенций"
+      },
+      {
+        "lang": "English",
+        "value": "Adding a cell to the Competency Framework"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.modal_title",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Добавление новой Соты"
+      },
+      {
+        "lang": "English",
+        "value": "Add a new cell"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.cell_name",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Наименование соты"
+      },
+      {
+        "lang": "English",
+        "value": "Cell name"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.cancel",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Отмена"
+      },
+      {
+        "lang": "English",
+        "value": "Cancel"
+      }
+    ]
+  },
+  {
+    "key": "landing.manual_demo.create",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Создать"
+      },
+      {
+        "lang": "English",
+        "value": "Create"
+      }
+    ]
   }
 ]);
