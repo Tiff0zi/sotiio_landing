@@ -104,3 +104,15 @@
   refresh();
 })();
 
+
+// The library artwork starts with its filters open; only its overlay is interactive.
+(() => {
+ const catalog=document.querySelector('.ui-catalog-panel');if(!catalog)return;
+ const toggle=catalog.querySelector('.catalog-filter-toggle');
+ const panel=catalog.querySelector('.catalog-filter-popover');
+ const close=catalog.querySelector('.catalog-filter-close');
+ function show(open){panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.classList.toggle('is-active',open);}
+ toggle.addEventListener('click',()=>show(panel.hidden));
+ close.addEventListener('click',()=>{show(false);toggle.focus();});
+ catalog.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){show(false);toggle.focus();}});
+})();

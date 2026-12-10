@@ -2234,5 +2234,665 @@ window.SOTIIO_I18N.push(...[
         "value": "Search tags"
       }
     ]
+  },
+  {
+    "key": "landing.catalog.public",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Общие"
+      },
+      {
+        "lang": "English",
+        "value": "Public"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.favorites",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Избранные"
+      },
+      {
+        "lang": "English",
+        "value": "Favorites"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.yours",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Ваши"
+      },
+      {
+        "lang": "English",
+        "value": "Yours"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.search",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Поиск"
+      },
+      {
+        "lang": "English",
+        "value": "Search"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.sort",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "От Я до А"
+      },
+      {
+        "lang": "English",
+        "value": "Z to A"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.management",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Методология управления"
+      },
+      {
+        "lang": "English",
+        "value": "Business analysis"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.tag_iiba",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "#agile"
+      },
+      {
+        "lang": "English",
+        "value": "#agile"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.example_language",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Русский"
+      },
+      {
+        "lang": "English",
+        "value": "English"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.map_iiba",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "IIBA"
+      },
+      {
+        "lang": "English",
+        "value": "IIBA"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.literature",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Канон"
+      },
+      {
+        "lang": "English",
+        "value": "Literature"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.map_book_1",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Тарас Бульба"
+      },
+      {
+        "lang": "English",
+        "value": "The Odyssey"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.map_book_2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Преступление и наказание"
+      },
+      {
+        "lang": "English",
+        "value": "Pride and Prejudice"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.map_book_3",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Мёртвые души"
+      },
+      {
+        "lang": "English",
+        "value": "The Great Gatsby"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.map_competencies",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Матрица компетенций"
+      },
+      {
+        "lang": "English",
+        "value": "Competency Framework"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.map_book_4",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Мастер и Маргарита"
+      },
+      {
+        "lang": "English",
+        "value": "The Lord of the Rings"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.map_book_5",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Евгений Онегин"
+      },
+      {
+        "lang": "English",
+        "value": "Alice in Wonderland"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.fiction",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Вымышленный мир"
+      },
+      {
+        "lang": "English",
+        "value": "Fictional world"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.tag_cinema",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "#киновселенная"
+      },
+      {
+        "lang": "English",
+        "value": "#cinema"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.map_cinema",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Гарри Поттер (кинофраншиза)"
+      },
+      {
+        "lang": "English",
+        "value": "Harry Potter (film series)"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.any_language",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Все языки"
+      },
+      {
+        "lang": "English",
+        "value": "All languages"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.language",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Язык карты"
+      },
+      {
+        "lang": "English",
+        "value": "Map language"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.all",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Все"
+      },
+      {
+        "lang": "English",
+        "value": "All"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.manual",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Ручной"
+      },
+      {
+        "lang": "English",
+        "value": "Manual"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.ai",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "ИИ"
+      },
+      {
+        "lang": "English",
+        "value": "AI"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.creation",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Режим создания"
+      },
+      {
+        "lang": "English",
+        "value": "Creation mode"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.all_categories",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Все категории"
+      },
+      {
+        "lang": "English",
+        "value": "All categories"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.category",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Категория"
+      },
+      {
+        "lang": "English",
+        "value": "Category"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.find_tags",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Поиск тегов"
+      },
+      {
+        "lang": "English",
+        "value": "Search tags"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.tags",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Теги"
+      },
+      {
+        "lang": "English",
+        "value": "Tags"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.no_grouping",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Без группировки"
+      },
+      {
+        "lang": "English",
+        "value": "No grouping"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.grouping",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Группировка"
+      },
+      {
+        "lang": "English",
+        "value": "Group by"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.all_spaces",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Все пространства"
+      },
+      {
+        "lang": "English",
+        "value": "All spaces"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.space",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Пространство"
+      },
+      {
+        "lang": "English",
+        "value": "Space"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.find_user",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "ID, никнейм или логин"
+      },
+      {
+        "lang": "English",
+        "value": "ID, nickname or username"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.user",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Пользователь"
+      },
+      {
+        "lang": "English",
+        "value": "User"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.yes",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Да"
+      },
+      {
+        "lang": "English",
+        "value": "Yes"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.no",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Нет"
+      },
+      {
+        "lang": "English",
+        "value": "No"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.public_visibility",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Видно всем"
+      },
+      {
+        "lang": "English",
+        "value": "Publicly visible"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.link_access",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Доступно по ссылке"
+      },
+      {
+        "lang": "English",
+        "value": "Accessible by link"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.filters",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Фильтры"
+      },
+      {
+        "lang": "English",
+        "value": "Filters"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.reset",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Сбросить"
+      },
+      {
+        "lang": "English",
+        "value": "Reset"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.more_filters",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Дополнительные фильтры"
+      },
+      {
+        "lang": "English",
+        "value": "More filters"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.close_filters",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Закрыть фильтры"
+      },
+      {
+        "lang": "English",
+        "value": "Close filters"
+      }
+    ]
+  },
+  {
+    "key": "landing.catalog.figure",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Пример библиотеки карт: список и фильтры"
+      },
+      {
+        "lang": "English",
+        "value": "Example map library: list and filters"
+      }
+    ]
   }
 ]);
