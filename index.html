@@ -251,7 +251,7 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
 
 @media(prefers-reduced-motion:reduce){.guest-demo-placeholder>svg{animation:none!important}}
 </style>
- <link rel="stylesheet" href="landing_demo.css?v=20261210_refine">
+ <link rel="stylesheet" href="landing_demo.css?v=20261210_contour">
   <!-- SOTIIO HERO SOURCES BEGIN -->
   <style id="sotiio-hero-sources-style">
    :root{--sotiio-brand-weight:650;--sotiio-brand-tracking:.015em}
@@ -428,6 +428,7 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
      <p data-i18n="landing.demo.live.section_description">Открывайте соты, читайте описания и переходите по связям.</p>
     </div>
     <div class="live-map-window">
+     <svg class="live-map-surface" aria-hidden="true" focusable="false"><path/></svg>
      <div class="demo-topbar">
 <div class="tour-controls" data-action="replay" data-state="waiting"><button type="button" data-tour="toggle">
     <svg class="tour-gamepad" viewBox="0 0 100 64" aria-hidden="true" focusable="false">
@@ -1186,7 +1187,7 @@ if (document.readyState === 'loading') {
   initializeLandingDemo();
 }
   </script>
-  <script src="landing_demo.js?v=20261210_refine"></script>
+  <script src="landing_demo.js?v=20261210_contour"></script>
  
 <script src="user_stories.js?v=20261210_polish"></script>
 </body>

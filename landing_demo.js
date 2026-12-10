@@ -122,6 +122,30 @@ function initializeGuestViewer() {
       lang: window.SotiioLandingI18n?.lang || document.documentElement.lang || 'ru'
     }, viewerAddress.origin);
   }
+  function updateMapSurface() {
+    const surface = panel.querySelector('.live-map-surface');
+    if (!surface || document.fullscreenElement === panel) return;
+    const width = panel.clientWidth, height = panel.clientHeight;
+    if (!width || !height) return;
+    const viewBox = `0 0 ${width} ${height}`;
+    if (surface.getAttribute('viewBox') === viewBox) return;
+    const edge = 64, radius = 24, corner = 16;
+    const tab = Math.min(innerWidth <= 560 ? 280 : 300, width - 64);
+    const left = (width - tab) / 2, right = left + tab;
+    const shoulder = Math.min(18, Math.max(0, left - corner));
+    // The outline is continuous: no separate plate, seam or white corner patches.
+    const path = `M ${corner} ${edge}
+      H ${left - shoulder} Q ${left} ${edge} ${left} ${edge - shoulder}
+      V ${radius} Q ${left} 0 ${left + radius} 0
+      H ${right - radius} Q ${right} 0 ${right} ${radius}
+      V ${edge - shoulder} Q ${right} ${edge} ${right + shoulder} ${edge}
+      H ${width - corner} Q ${width} ${edge} ${width} ${edge + corner}
+      V ${height - corner} Q ${width} ${height} ${width - corner} ${height}
+      H ${corner} Q 0 ${height} 0 ${height - corner}
+      V ${edge + corner} Q 0 ${edge} ${corner} ${edge} Z`;
+    surface.setAttribute('viewBox', viewBox);
+    surface.querySelector('path').setAttribute('d', path);
+  }
   function updateDemoLayout() {
     layoutRequest = 0;
     const nextScale = getViewerScale();
@@ -140,6 +164,7 @@ function initializeGuestViewer() {
       const chrome = panel.querySelector('.demo-topbar').getBoundingClientRect().height;
       section.style.setProperty('--live-body-height', Math.max(120, Math.min(720, viewportBottom - safeTop - chrome - 40)) + 'px');
     }
+    updateMapSurface();
     sizeViewerFrame();
     const rect = panel.getBoundingClientRect();
     const visibleWidth = Math.max(0, Math.min(rect.right, innerWidth) - Math.max(rect.left, 0));
