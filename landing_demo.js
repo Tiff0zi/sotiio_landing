@@ -39,21 +39,8 @@ function initializeGuestViewer() {
   let layoutRequest = 0;
   const panel = section.querySelector('.live-map-window');
 
-  const controls = document.createElement('div');
-  controls.className = 'tour-controls'; controls.hidden = true;
-  controls.innerHTML = `<button type="button" data-tour="toggle">
-    <svg class="tour-gamepad" viewBox="0 0 100 64" aria-hidden="true" focusable="false">
-      <path class="tour-gamepad-shell" d="M49 14C35 14 33 6 24 8C13 10 6 29 5 43C4 53 8 59 17 59C26 59 30 47 36 47H63C70 47 74 59 83 59C92 59 96 53 95 43C93 28 86 10 77 8C67 5 63 14 49 14Z"/>
-      <path class="tour-gamepad-pad" d="M27 21H33V28H40V34H33V41H27V34H20V28H27Z"/>
-      <path class="tour-gamepad-key tour-gamepad-key-top" fill="#ff824d" d="m71 16 4 2.3v4.6L71 25l-4-2.1v-4.6Z"/>
-      <path class="tour-gamepad-key" fill="#a4dcd7" d="m61 25 4 2.3v4.6L61 34l-4-2.1v-4.6Z"/>
-      <path class="tour-gamepad-key tour-gamepad-key-right" fill="#b6a9e5" d="m81 25 4 2.3v4.6L81 34l-4-2.1v-4.6Z"/>
-      <path class="tour-gamepad-key" fill="#5dbfb4" d="m71 34 4 2.3v4.6L71 43l-4-2.1v-4.6Z"/>
-    </svg>
-    <svg class="tour-play-icon" viewBox="0 0 100 64" aria-hidden="true" focusable="false"><circle cx="50" cy="32" r="24"/><path d="m44 20 18 12-18 12Z"/></svg>
-    <span class="tour-button-label"></span>
-  </button><span class="tour-notice" role="status" aria-live="polite" hidden></span>`;
-  panel.querySelector('.demo-topbar').insertBefore(controls, document.getElementById('live-map-fullscreen'));
+  const controls = panel.querySelector('.tour-controls');
+  if (!controls) return;
   const tourButton = controls.querySelector('button'), tourNotice = controls.querySelector('.tour-notice');
   const tourLabel = controls.querySelector('.tour-button-label');
   const fullscreenButton = document.getElementById('live-map-fullscreen');
@@ -70,30 +57,47 @@ function initializeGuestViewer() {
   updateFullscreenControl();
   let lastTour = null;
   let manualRequested = false;
+  let replayRequested = false;
   const sendControl = action => demoFrame?.contentWindow?.postMessage({type:'sotiio:demo:control',action}, viewerAddress.origin);
+  function flushReplayRequest() {
+    if (!replayRequested || !lastTour?.ready || !demoVisible) return;
+    replayRequested = false;
+    // The viewer ignores replay while already running. Always send the user's
+    // request so a fast stop → replay also works before the stop status arrives.
+    sendControl('replay');
+  }
   tourButton.addEventListener('click', () => {
+    if (!demoVisible && document.fullscreenElement !== panel) {
+      section.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    }
     if (controls.dataset.action === 'try') {
       // Remember an early click even before the iframe's listener exists.
       manualRequested = true;
+      replayRequested = false;
       sendControl('stop');
       renderTour();
       reportDemoVisibility();
-    } else if (lastTour?.ready) {
+    } else {
       manualRequested = false;
+      replayRequested = true;
+      openViewer();
       reportDemoVisibility();
-      sendControl('replay');
+      flushReplayRequest();
+      renderTour();
     }
+    scheduleDemoLayout();
   });
   function renderTour(data = lastTour) {
     lastTour = data;
     const en = /^en/i.test(window.SotiioLandingI18n?.lang || document.documentElement.lang || '');
-    const takeOver = !manualRequested && (!data || data.state === 'waiting' || data.state === 'running');
+    const takeOver = !manualRequested && data?.state === 'running';
     controls.hidden = !VIEWER_DEMO || state === 'error';
     controls.dataset.state = data?.state || 'waiting';
     controls.dataset.action = takeOver ? 'try' : 'replay';
-    tourLabel.textContent = takeOver ? (en ? 'Try it yourself' : 'Попробовать самому') :
-      (en ? 'Watch the demo' : 'Смотреть ДЕМО');
-    tourButton.disabled = data?.state === 'unavailable' || (!takeOver && !data?.ready);
+    tourLabel.textContent = takeOver ? t('landing.demo.live.try_yourself', en ? 'Try it yourself' : 'Попробовать самому') :
+      t('landing.hero.demo.cta', en ? 'Watch the demo' : 'Смотреть ДЕМО');
+    tourButton.disabled = data?.state === 'unavailable';
+    tourButton.setAttribute('aria-busy', String(replayRequested && !data?.ready));
     tourNotice.textContent = data?.notice || ''; tourNotice.hidden = !data?.notice;
     if (data?.mapTitle) {
       if (demoFrame) demoFrame.title = data.mapTitle;
@@ -141,6 +145,7 @@ function initializeGuestViewer() {
     const visibleHeight = Math.max(0, Math.min(rect.bottom, viewportBottom) - Math.max(rect.top, safeTop));
     demoVisible = visibleHeight >= Math.min(rect.height, viewportBottom - safeTop) * (demoVisible ? .55 : .8) && visibleWidth >= rect.width * .95;
     reportDemoVisibility();
+    flushReplayRequest();
   }
   function scheduleDemoLayout() {
     if (!layoutRequest) layoutRequest = requestAnimationFrame(updateDemoLayout);
@@ -148,7 +153,7 @@ function initializeGuestViewer() {
   window.addEventListener('message', event => {
     if (event.source !== demoFrame?.contentWindow || event.origin !== viewerAddress.origin) return;
     const data = event.data;
-    if (data?.type === 'sotiio:demo:status') { renderTour(data); return; }
+    if (data?.type === 'sotiio:demo:status') { renderTour(data); flushReplayRequest(); return; }
     if (data?.type === 'sotiio:demo:map-ready') { finishViewerLoad(); scheduleDemoLayout(); return; }
     if (data?.type === 'sotiio:demo:map-error') { if (!lastTour?.ready) showFailure('viewer'); return; }
     if (data?.type === 'sotiio:demo:ready') {
@@ -198,7 +203,7 @@ function initializeGuestViewer() {
 
   function showFailure(reason = 'network') {
     clearTimeout(frameTimer);
-    demoFrame = null; controls.hidden = true; lastTour = null;
+    demoFrame = null; controls.hidden = true; lastTour = null; replayRequested = false;
     mount.replaceChildren();
     showState('error', 'landing.demo.live.error_title', 'Не удалось открыть карту',
       'landing.demo.live.error_message', 'Попробуйте ещё раз немного позже.', true);

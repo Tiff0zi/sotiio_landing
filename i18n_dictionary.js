@@ -6871,3 +6871,35 @@ window.SOTIIO_I18N = [
     ]
   }
 ];
+
+window.SOTIIO_I18N.push({
+  "key": "landing.demo.live.try_yourself",
+  "file": "index.html",
+  "page": "landing",
+  "text": [
+    {
+      "lang": "Russian",
+      "value": "Попробовать самому"
+    },
+    {
+      "lang": "English",
+      "value": "Try it yourself"
+    }
+  ]
+});
+
+window.SOTIIO_I18N.push({
+  "key": "landing.hero.illustration",
+  "file": "index.html",
+  "page": "landing",
+  "text": [
+    {
+      "lang": "Russian",
+      "value": "Статьи, базы знаний, документы, книги, заметки и схемы собираются в SOTIIO."
+    },
+    {
+      "lang": "English",
+      "value": "Articles, knowledge bases, documents, books, notes and diagrams come together in SOTIIO."
+    }
+  ]
+});

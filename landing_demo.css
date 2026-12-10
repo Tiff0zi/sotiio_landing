@@ -5,25 +5,31 @@
 .site-header .nav-wrap>#openModalBtn{grid-column:3;justify-self:end}
 .hero h1 .hero-first{color:var(--ink,#0f172a)}
 .hero-copy{max-width:830px;margin-inline:auto;text-wrap:pretty}
-.hero-actions{margin-top:28px}
-.hero{padding-bottom:46px}
+.hero.section-wrap{padding-top:clamp(30px,4svh,52px);padding-bottom:0}
+.hero.section-wrap .eyebrow{margin-bottom:20px}
+.hero.section-wrap h1{margin-bottom:24px}
+.hero.section-wrap .hero-copy{margin-bottom:0}
+.hero.section-wrap .hero-sources-media{max-width:1120px;margin:clamp(28px,4svh,48px) auto clamp(36px,4.5svh,56px)}
 .live-map-section{padding-top:0;margin-top:0}
 .live-map-section.section-wrap{width:calc(100% - 80px);max-width:none}
 @media(max-width:760px){.live-map-section.section-wrap{width:calc(100% - 36px)}}
 .live-map-heading{display:none}
 .live-map-window{border:0;box-shadow:0 0 0 1px #0f172a06,0 18px 64px -32px #23375430;border-radius:16px}
-.live-map-window>.demo-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:56px;height:auto;padding:7px 16px;gap:8px;border-bottom:1px solid #f1f2f6;box-sizing:border-box}
+.live-map-window>.demo-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:100px;height:auto;padding:16px 24px;gap:8px;border-bottom:1px solid #f1f2f6;box-sizing:border-box}
 .live-map-body{background:#fff}
-.tour-controls{position:relative;grid-column:2;min-width:0}
+.tour-controls{position:relative;grid-column:2;min-width:0;text-align:center}
 .tour-controls[hidden],.tour-controls [hidden]{display:none!important}
-.tour-controls button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:40px;border:1px solid #e7e8ef;border-radius:999px;padding:5px 16px 5px 12px;font-family:var(--font);font-size:16px;font-weight:500;letter-spacing:normal;line-height:1.4;background:#fff;color:#7a8497;cursor:pointer;white-space:nowrap;transition:background 160ms ease,border-color 160ms ease,box-shadow 160ms ease}
+.tour-controls button{display:flex;align-items:center;justify-content:center;gap:10px;min-width:280px;min-height:52px;margin-inline:auto;border:1px solid #e7e8ef;border-radius:999px;padding:8px 22px;font-family:var(--font);font-size:16px;font-weight:500;letter-spacing:normal;line-height:1.4;background:#fff;color:#43516a;cursor:pointer;white-space:nowrap;transition:background 180ms ease,border-color 180ms ease,box-shadow 180ms ease,color 180ms ease}
+.tour-controls .tour-caption{margin:8px 0 0;color:#7a8497;font-size:12px;line-height:1.5;letter-spacing:0}
+.tour-controls[data-action=replay] button{background:var(--orange,#ff6a3c);border-color:transparent;color:#fff;box-shadow:0 5px 16px -8px #ff6a3c80}
+.tour-controls[data-action=replay] button:hover{background:#f45d2e;border-color:transparent;box-shadow:0 7px 20px -8px #ff6a3c90}
 .tour-controls button:hover{background:#fffdfb;border-color:#f0d4c8;box-shadow:0 3px 12px #17203308}
 .tour-controls button:active{background:#fcf6f1}
 .tour-controls button:focus-visible{outline:2px solid #ff6a3c;outline-offset:3px}
 .tour-controls button:disabled{opacity:.5;cursor:default}
 .tour-controls .tour-gamepad{width:44px;height:28px;flex:0 0 44px;overflow:visible;fill:none;stroke:none}
-.tour-controls .tour-play-icon{display:none;width:44px;height:28px;flex:0 0 44px;fill:#fff;stroke:#11182c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.tour-play-icon path{fill:#ff824d;stroke:none}
+.tour-controls .tour-play-icon{display:none;width:30px;height:30px;flex:0 0 30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tour-play-icon path{fill:currentColor;stroke:none}
 .tour-controls:not([data-action=try]) .tour-gamepad{display:none}
 .tour-controls:not([data-action=try]) .tour-play-icon{display:block}
 .tour-gamepad-shell,.tour-gamepad-pad{fill:#fff;stroke:#11182c;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
@@ -41,6 +47,8 @@
 .live-map-window>.demo-topbar #live-map-fullscreen:focus-visible{outline:2px solid #ff6a3c;outline-offset:3px}
 #live-map-fullscreen .fullscreen-collapse,#live-map-fullscreen[aria-pressed=true] .fullscreen-expand{display:none}
 #live-map-fullscreen[aria-pressed=true] .fullscreen-collapse{display:block}
-@media(max-width:760px){.hero{padding-bottom:30px}}
-@media(max-width:560px){.live-map-window>.demo-topbar{grid-template-columns:minmax(36px,1fr) minmax(0,auto) minmax(36px,1fr);padding:7px 8px;gap:6px;min-height:56px}.tour-controls button{min-width:0;max-width:100%;min-height:40px;font-size:15px;padding:5px 12px 5px 8px;gap:6px;white-space:normal;text-wrap:balance}.tour-controls .tour-gamepad,.tour-controls .tour-play-icon{width:38px;height:26px;flex-basis:38px}.live-map-window>.demo-topbar #live-map-fullscreen{width:36px;height:36px}}
-@media(max-width:390px){.hero h1{font-size:2.2rem}.tour-controls button{font-size:14px;padding-inline:8px}.tour-controls .tour-gamepad,.tour-controls .tour-play-icon{width:34px;flex-basis:34px}}
+.live-map-window:fullscreen>.demo-topbar{min-height:72px;padding-block:10px}
+.live-map-window:fullscreen .tour-caption{display:none}
+@media(max-width:760px){.hero.section-wrap{padding-top:32px;padding-bottom:0}.hero.section-wrap .hero-sources-media{margin-block:28px 36px}.hero.section-wrap h1{margin-bottom:22px}}
+@media(max-width:560px){.live-map-window>.demo-topbar{grid-template-columns:minmax(28px,1fr) minmax(0,auto) minmax(28px,1fr);padding:14px 8px;gap:6px;min-height:96px}.tour-controls button{min-width:0;width:100%;max-width:100%;min-height:48px;font-size:14px;padding:7px 14px;gap:7px;white-space:normal;text-wrap:balance}.tour-controls .tour-gamepad{width:36px;height:26px;flex-basis:36px}.tour-controls .tour-play-icon{width:28px;height:28px;flex-basis:28px}.tour-controls .tour-caption{font-size:10px;max-width:230px}.live-map-window>.demo-topbar #live-map-fullscreen{width:28px;height:32px}.live-map-window>.demo-topbar #live-map-fullscreen svg{width:17px;height:17px}}
+@media(max-width:390px){.hero h1{font-size:2.2rem}.tour-controls button{font-size:13px;padding-inline:10px}}

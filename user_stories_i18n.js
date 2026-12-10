@@ -1,3 +1,4 @@
+window.SOTIIO_I18N = window.SOTIIO_I18N || [];
 window.SOTIIO_I18N.push(...[
   {
     "key": "landing.cases.visual_manual_new",
@@ -936,11 +937,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Знания разбросаны"
+        "value": "Только анализ"
       },
       {
         "lang": "English",
-        "value": "Scattered knowledge"
+        "value": "Just exploring"
       }
     ]
   },
@@ -981,11 +982,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "У меня своя методика, но она пока нигде не записана. Как её сюда перенести?"
+        "value": "У меня всё находится в голове — мне необходимо будет самому рисовать карту?"
       },
       {
         "lang": "English",
-        "value": "I have my own methodology, but I haven’t written it down yet. How do I get it into SOTIIO?"
+        "value": "It’s all in my head. Will I have to draw the map myself?"
       }
     ]
   },
@@ -996,11 +997,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Создавай карту вручную: добавляй направления, группы и соты, заполняй их своими материалами. Расположение элементов SOTIIO сделает сам."
+        "value": "Нет! Карта создаётся и рисуется автоматически — вам нужно лишь вручную добавлять свои мысли: направления, категории, группы и элементы. Остальное сервис сделает за вас. При необходимости вы сможете изменить структуру карты."
       },
       {
         "lang": "English",
-        "value": "Build your map in the editor: add directions, groups and cells, and fill them with your material. SOTIIO takes care of the layout."
+        "value": "No! The map is created and drawn automatically. All you need to do is add your ideas manually: branches, categories, groups and elements. The service takes care of the rest. You can change the structure whenever you need to."
       }
     ]
   },
@@ -1026,11 +1027,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "У меня только тема. Материалов нет. С чего начать?"
+        "value": "У меня есть желание изучить интересующую меня тему, но я ничего о ней не знаю. Что мне делать?"
       },
       {
         "lang": "English",
-        "value": "I have a topic, but no source material. Where do I start?"
+        "value": "I want to explore a topic that interests me, but I know nothing about it. Where do I start?"
       }
     ]
   },
@@ -1041,11 +1042,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Используй автономный ИИ в SOTIIO: укажи тему и запусти создание карты. Вести диалог с ним не нужно."
+        "value": "Используйте опцию автономной ИИ-сборки карты: укажите интересующую тему и запустите её создание."
       },
       {
         "lang": "English",
-        "value": "Use SOTIIO’s autonomous AI: enter your topic and start building the map. No conversation is needed."
+        "value": "Use autonomous AI map creation: enter the topic you’re interested in and start building your map."
       }
     ]
   },
@@ -1075,7 +1076,7 @@ window.SOTIIO_I18N.push(...[
       },
       {
         "lang": "English",
-        "value": "I already have my own AI agent. Can I use it?"
+        "value": "I already have my own AI agent. Can I work through it?"
       }
     ]
   },
@@ -1086,11 +1087,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Подключи SOTIIO к своему ИИ-агенту через MCP. Проси его создавать карты, дополнять содержание и менять связи — в привычном диалоге."
+        "value": "Да! Если у вас свои ИИ-решения — просто подключитесь к MCP. Создавайте карты, управляйте атрибутами, дополняйте и изменяйте содержимое карты, связывайте элементы — в привычном вам формате общения с ИИ."
       },
       {
         "lang": "English",
-        "value": "Connect SOTIIO to your AI agent through MCP. Ask it to create maps, add content and update links, all in your usual conversation."
+        "value": "Yes! If you have your own AI tools, connect them through MCP. Create maps, manage attributes, add and edit content, and connect elements — through your usual conversation with AI."
       }
     ]
   },
@@ -1116,11 +1117,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "У меня всё уже написано в Word. Мне это заново вводить?"
+        "value": "У меня уже всё написано в Word. Мне всё нужно будет заново переписывать?"
       },
       {
         "lang": "English",
-        "value": "I’ve already written everything in Word. Do I have to enter it again?"
+        "value": "Everything is already written in Word. Will I have to rewrite it all?"
       }
     ]
   },
@@ -1131,11 +1132,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Загрузи файл в SOTIIO для создания карты. Поддерживаются Word, Excel, Markdown и PDF."
+        "value": "Нет! Скачайте шаблон Word или любого другого поддерживаемого формата. Нужно лишь привести ваши данные к шаблону и загрузить их. Карта будет создана автоматически!"
       },
       {
         "lang": "English",
-        "value": "Upload your file to SOTIIO to create a map. Word, Excel, Markdown and PDF are supported."
+        "value": "No! Download a Word template or a template in any other supported format. Arrange your data to match the template and upload it. The map will be created automatically!"
       }
     ]
   },
@@ -1146,11 +1147,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Знания разбросаны"
+        "value": "Только анализ"
       },
       {
         "lang": "English",
-        "value": "Scattered knowledge"
+        "value": "Just exploring"
       }
     ]
   },
@@ -1161,11 +1162,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "У меня часть материалов на сайтах, часть в документах и заметках. Как собрать их вместе?"
+        "value": "У меня нет потребности и желания что-то создавать. Могу ли я изучать карты, созданные другими пользователями?"
       },
       {
         "lang": "English",
-        "value": "Some of my material is on websites, some in documents and notes. How do I bring it together?"
+        "value": "I don’t need or want to create anything. Can I explore maps made by other people?"
       }
     ]
   },
@@ -1176,11 +1177,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Передай агенту статьи, документы и заметки. Он соберёт из них карту в SOTIIO через MCP — не придётся переносить каждый материал вручную."
+        "value": "Да! Если владелец карты добавил её в общий список или поделился с вами, вы можете просматривать такие карты."
       },
       {
         "lang": "English",
-        "value": "Give your agent the articles, documents and notes. It can build a SOTIIO map from them through MCP, without you transferring each item by hand."
+        "value": "Yes! You can view maps that their owners have added to the public list or shared with you."
       }
     ]
   },
@@ -1206,7 +1207,7 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "У нас всё уже в Confluence. Что с этим делать?"
+        "value": "У нас уже всё в Confluence. Что с этим делать?"
       },
       {
         "lang": "English",
@@ -1221,11 +1222,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Подключи агенту Confluence и SOTIIO через MCP, чтобы он помог построить карту по вашей базе. Страницы можно привязать к сотам: текст будет отображаться в SOTIIO, а храниться — в Confluence."
+        "value": "Вы можете вести свою базу знаний там, где вам удобно. Подключите её и привяжите ваш контент к карте."
       },
       {
         "lang": "English",
-        "value": "Connect your agent to both Confluence and SOTIIO through MCP so it can help build a map of your knowledge base. Link pages to cells: the text appears in SOTIIO while staying in Confluence."
+        "value": "Keep your knowledge base wherever works for you. Connect it and link your content to the map."
       }
     ]
   },
@@ -1821,11 +1822,11 @@ window.SOTIIO_I18N.push(...[
     "text": [
       {
         "lang": "Russian",
-        "value": "Знания разбросаны"
+        "value": "Поиск и фильтры в библиотеке карт SOTIIO"
       },
       {
         "lang": "English",
-        "value": "Scattered source materials"
+        "value": "Search and filters in the SOTIIO map library"
       }
     ]
   },
@@ -1843,10 +1844,7 @@ window.SOTIIO_I18N.push(...[
         "value": "Connect"
       }
     ]
-  }
-]);
-
-window.SOTIIO_I18N.push(...[
+  },
   {
     "key": "landing.user_stories.demo",
     "file": "index.html",
@@ -1874,6 +1872,366 @@ window.SOTIIO_I18N.push(...[
       {
         "lang": "English",
         "value": "Explore example maps"
+      }
+    ]
+  },
+  {
+    "key": "landing.cases.answer_document_p2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Поддерживаются: Word, Excel, CSV, PDF и HTML."
+      },
+      {
+        "lang": "English",
+        "value": "Supported formats: Word, Excel, CSV, PDF and HTML."
+      }
+    ]
+  },
+  {
+    "key": "landing.cases.answer_manual_p2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Вам больше не придётся мучиться с расположением элементов или думать, как лучше их разместить!"
+      },
+      {
+        "lang": "English",
+        "value": "No more struggling to position elements or working out where they should go!"
+      }
+    ]
+  },
+  {
+    "key": "landing.cases.answer_auto_p2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Важно: вести диалог с ИИ не требуется. Только ваш запрос — и готовый результат!"
+      },
+      {
+        "lang": "English",
+        "value": "There’s no need to chat with the AI. Just your request — and a finished result!"
+      }
+    ]
+  },
+  {
+    "key": "landing.cases.answer_auto_p3",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "После вы сможете самостоятельно редактировать карту, обогащать её или пересоздать с помощью ИИ только те направления или элементы, которые вас не устроят."
+      },
+      {
+        "lang": "English",
+        "value": "You can then edit and enrich the map yourself, or use AI to rebuild only the branches or elements you want to improve."
+      }
+    ]
+  },
+  {
+    "key": "landing.cases.answer_wiki_p2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Контент будет храниться у вас, а на карте будут лишь отображаться ваши данные без какого-либо их переноса."
+      },
+      {
+        "lang": "English",
+        "value": "Your content stays with you. The map displays your data without transferring it."
+      }
+    ]
+  },
+  {
+    "key": "landing.cases.answer_wiki_p3",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Это безопасно, если ваши данные носят конфиденциальный характер!"
+      },
+      {
+        "lang": "English",
+        "value": "This keeps your confidential content at its source!"
+      }
+    ]
+  },
+  {
+    "key": "landing.cases.answer_wiki_p4",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "На одной карте можно использовать одновременно несколько источников — ограничений нет!"
+      },
+      {
+        "lang": "English",
+        "value": "You can use several sources on the same map at once — there’s no limit!"
+      }
+    ]
+  },
+  {
+    "key": "landing.cases.answer_agent_p2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "MCP — это полноценный инструмент, позволяющий ИИ-агенту делать всё, что можно было бы сделать вручную."
+      },
+      {
+        "lang": "English",
+        "value": "MCP gives your AI agent a complete set of tools to do everything you could do manually."
+      }
+    ]
+  },
+  {
+    "key": "landing.cases.answer_sources_p2",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "В меню вы можете искать и фильтровать карты по различным параметрам: категории, тегам, языку, способу создания — или даже группировать их."
+      },
+      {
+        "lang": "English",
+        "value": "In the menu, you can search and filter maps by category, tags, language or creation method — and group them, too."
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_global",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Общие"
+      },
+      {
+        "lang": "English",
+        "value": "Global"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_favorites",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Избранные"
+      },
+      {
+        "lang": "English",
+        "value": "Favorites"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_your",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Мои"
+      },
+      {
+        "lang": "English",
+        "value": "Yours"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_search",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Поиск"
+      },
+      {
+        "lang": "English",
+        "value": "Search"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_filters",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Фильтры"
+      },
+      {
+        "lang": "English",
+        "value": "Filters"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_clear",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Сбросить всё"
+      },
+      {
+        "lang": "English",
+        "value": "Clear all"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_language",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Язык"
+      },
+      {
+        "lang": "English",
+        "value": "Language"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_any_language",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Все языки"
+      },
+      {
+        "lang": "English",
+        "value": "All languages"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_creation",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Способ создания"
+      },
+      {
+        "lang": "English",
+        "value": "Creation method"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_all",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Все"
+      },
+      {
+        "lang": "English",
+        "value": "All"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_manual",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Вручную"
+      },
+      {
+        "lang": "English",
+        "value": "Manual"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_category",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Категория"
+      },
+      {
+        "lang": "English",
+        "value": "Category"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_any_category",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Все категории"
+      },
+      {
+        "lang": "English",
+        "value": "All categories"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_tags",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Теги"
+      },
+      {
+        "lang": "English",
+        "value": "Tags"
+      }
+    ]
+  },
+  {
+    "key": "landing.interface.library_find_tags",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Поиск тегов"
+      },
+      {
+        "lang": "English",
+        "value": "Search tags"
       }
     ]
   }
