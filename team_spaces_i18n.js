@@ -1122,5 +1122,65 @@ window.SOTIIO_I18N.push(...[
         "value": "Pricing"
       }
     ]
+  },
+  {
+    "key": "landing.faq.ai_modes.question",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Чем автономное создание с ИИ отличается от работы через MCP?"
+      },
+      {
+        "lang": "English",
+        "value": "How does autonomous AI creation differ from working through MCP?"
+      }
+    ]
+  },
+  {
+    "key": "landing.faq.ai_modes.answer",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "При автономном создании вы задаёте тему, и SOTIIO собирает карту без диалога с ИИ. Через MCP вы подключаете собственного ИИ-агента и работаете с картой в привычном чате: создаёте и редактируете элементы, дополняете их содержимое и связи."
+      },
+      {
+        "lang": "English",
+        "value": "With autonomous creation, you enter a topic and SOTIIO builds the map without a conversation with AI. Through MCP, you connect your own AI agent and work with the map in your usual chat: create and edit elements, enrich their content and manage connections."
+      }
+    ]
+  },
+  {
+    "key": "landing.final.sign_in.first",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Войдите в SOTIIO, чтобы исследовать готовые карты"
+      },
+      {
+        "lang": "English",
+        "value": "Sign in to SOTIIO to explore existing maps"
+      }
+    ]
+  },
+  {
+    "key": "landing.final.sign_in.second",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "или создавать собственные."
+      },
+      {
+        "lang": "English",
+        "value": "or create your own."
+      }
+    ]
   }
 ]);
