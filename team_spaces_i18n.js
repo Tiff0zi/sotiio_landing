@@ -1124,6 +1124,21 @@ window.SOTIIO_I18N.push(...[
     ]
   },
   {
+    "key": "landing.team_plans.nav.scenarios",
+    "file": "index.html",
+    "page": "landing",
+    "text": [
+      {
+        "lang": "Russian",
+        "value": "Сценарии"
+      },
+      {
+        "lang": "English",
+        "value": "Use cases"
+      }
+    ]
+  },
+  {
     "key": "landing.faq.ai_modes.question",
     "file": "index.html",
     "page": "landing",
