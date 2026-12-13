@@ -283,6 +283,7 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
   <!-- SOTIIO HERO SOURCES END -->
 <link rel="stylesheet" href="user_stories.css?v=20261211_nav_hover">
 <link rel="stylesheet" href="team_spaces.css?v=20261211_anchors">
+<link href="knowledge_videos.css?v=20261213_titles" rel="stylesheet"/>
 </head>
  <body>
   <svg aria-hidden="true" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
@@ -375,6 +376,7 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
      SOTIIO
     </a>
     <nav aria-label="Основная навигация">
+<a class="nav-why" data-i18n="landing.knowledge_videos.section" href="#knowledge-videos">Почему SOTIIO?</a>
 <a class="nav-demo" data-i18n="landing.user_stories.demo" href="#live-map">Демонстрация</a>
      <a data-i18n="landing.team_plans.nav.scenarios" href="#possibilities">Сценарии</a>
      <a href="#teams">
@@ -419,6 +421,52 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
     </figure>
     <!-- SOTIIO HERO SOURCES END -->
     
+   </section>
+   <section class="knowledge-section" id="knowledge-videos" aria-labelledby="knowledge-videos-title">
+    <div class="section-wrap">
+     <h2 class="knowledge-section-title" id="knowledge-videos-title" data-i18n="landing.knowledge_videos.section">Почему SOTIIO?</h2>
+     <div class="knowledge-videos">
+    <article class="knowledge-video-card">
+     <h3 id="knowledge-ordinary-title" data-i18n="landing.knowledge_videos.ordinary">Работа со знаниями</h3>
+     <div class="knowledge-video-body">
+     <div class="knowledge-video-frame">
+      <video data-knowledge-video data-src="assets/knowledge-videos/ordinary.mp4" data-mobile-src="assets/knowledge-videos/ordinary-mobile.mp4" poster="assets/knowledge-videos/ordinary.jpg" width="1280" height="720" preload="none" muted loop playsinline aria-labelledby="knowledge-ordinary-title" aria-describedby="knowledge-ordinary-caption"></video>
+      <button class="knowledge-video-toggle" type="button" aria-label="Воспроизвести видео" hidden>
+       <svg class="knowledge-video-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z"/></svg>
+       <svg class="knowledge-video-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
+     </div>
+     <p class="knowledge-video-caption" id="knowledge-ordinary-caption" data-i18n="landing.knowledge_videos.ordinary_caption">Бесконечный серфинг в лабиринте знаний</p>
+     </div>
+    </article>
+    <article class="knowledge-video-card">
+     <h3 id="knowledge-mindmap-title" data-i18n="landing.knowledge_videos.mindmap">Работа с картами</h3>
+     <div class="knowledge-video-body">
+     <div class="knowledge-video-frame">
+      <video data-knowledge-video data-src="assets/knowledge-videos/mindmap.mp4?v=20261213_clean" data-mobile-src="assets/knowledge-videos/mindmap-mobile.mp4?v=20261213_clean" poster="assets/knowledge-videos/mindmap.jpg" width="1280" height="720" preload="none" muted loop playsinline aria-labelledby="knowledge-mindmap-title" aria-describedby="knowledge-mindmap-caption"></video>
+      <button class="knowledge-video-toggle" type="button" aria-label="Воспроизвести видео" hidden>
+       <svg class="knowledge-video-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z"/></svg>
+       <svg class="knowledge-video-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
+     </div>
+     <p class="knowledge-video-caption" id="knowledge-mindmap-caption" data-i18n="landing.knowledge_videos.mindmap_caption">Видишь связи, но за деталями приходится идти в другое место</p>
+     </div>
+    </article>
+    <article class="knowledge-video-card knowledge-video-card--sotiio">
+     <h3 id="knowledge-sotiio-title" data-i18n="landing.knowledge_videos.sotiio">Sotiio = Знания + Карта</h3>
+     <div class="knowledge-video-body">
+     <div class="knowledge-video-frame">
+      <video data-knowledge-video data-src="assets/knowledge-videos/sotiio.mp4" data-mobile-src="assets/knowledge-videos/sotiio-mobile.mp4" poster="assets/knowledge-videos/sotiio.jpg" width="1280" height="720" preload="none" muted loop playsinline aria-labelledby="knowledge-sotiio-title" aria-describedby="knowledge-sotiio-caption"></video>
+      <button class="knowledge-video-toggle" type="button" aria-label="Воспроизвести видео" hidden>
+       <svg class="knowledge-video-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z"/></svg>
+       <svg class="knowledge-video-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
+     </div>
+     <p class="knowledge-video-caption" id="knowledge-sotiio-caption" data-i18n="landing.knowledge_videos.sotiio_caption">Вся область знаний перед глазами. Содержание — внутри каждого элемента</p>
+     </div>
+    </article>
+     </div>
+    </div>
    </section>
    <section class="live-map-section section-wrap" id="live-map" data-demo-map-id="582020290626" data-demo-node-id="L4-1-01-01" data-demo-relation-id="L4-1-03-01" data-demo-search-names='["Пьер"]' data-demo-search-meta='["любовь","свобода"]' aria-labelledby="live-map-title">
     <div class="live-map-heading">
@@ -972,5 +1020,6 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
 <script src="user_stories.js?v=20261210_user_stories_final"></script>
 
 
+<script src="knowledge_videos.js?v=20261213_why"></script>
 </body>
 </html>
