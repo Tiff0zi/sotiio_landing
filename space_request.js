@@ -8,7 +8,8 @@
     name: ['Ваше имя', 'Your name'],
     name_hint: ['Как к вам обращаться?', 'What should we call you?'],
     phone: ['Телефон', 'Phone'],
-    phone_hint: ['+7 (000) 000-00-00', '+1 202 555 0100'],
+    country: ['Страна и телефонный код', 'Country and calling code'],
+    phone_number: ['Номер телефона', 'Phone number'],
     optional: ['необязательно', 'optional'],
     email: ['Электронная почта', 'Email'],
     email_hint: ['Сюда отправим данные для входа администратора и напишем, если возникнут вопросы.',
@@ -24,13 +25,15 @@
     contact_phone: ['Если возникнут вопросы, мы напишем вам на почту или позвоним по указанному номеру.',
       'If we have questions, we’ll email you or call the number you provided.'],
     required_space: ['Введите название пространства.', 'Enter a workspace name.'],
-    invalid_space: ['Используйте от 1 до 63 латинских букв или цифр. Дефис допустим только внутри названия.',
-      'Use 1–63 letters (a–z), digits or hyphens. The name can’t begin or end with a hyphen.'],
+    invalid_space: ['Только латинские буквы, от 1 до 20.', 'Use 1–20 letters (A–Z) only.'],
+    name_length: ['Имя может содержать до 200 символов.', 'Use up to 200 characters for your name.'],
+    phone_unavailable: ['Не удалось проверить номер. Обновите страницу или оставьте телефон пустым.',
+      'Phone validation is unavailable. Reload the page or leave the phone field blank.'],
     unavailable: ['Это название недоступно. Выберите другое.', 'This name is unavailable. Choose a different one.'],
     taken: ['Этот адрес уже занят. Выберите другое название.', 'This address is taken. Choose a different name.'],
     invalid_name: ['Укажите ваше имя.', 'Enter your name.'],
     invalid_email: ['Укажите почту в формате name@company.com.', 'Enter an email address such as name@company.com.'],
-    invalid_phone: ['Проверьте номер телефона или оставьте поле пустым.', 'Check the phone number or leave it blank.'],
+    invalid_phone: ['Проверьте код страны и номер телефона.', 'Check the country code and phone number.'],
     retry_later: ['Слишком много запросов. Попробуйте позже.', 'Too many requests. Please try again later.'],
     failed: ['Не удалось подтвердить приём запроса. Проверьте подключение и попробуйте позже.',
       'We couldn’t confirm your request. Check your connection and try again later.'],
@@ -61,14 +64,94 @@
     const successTitle = success.querySelector('h2');
     const close = dialog.querySelector('.sr-close');
     const domain = slug => slug + '.sotiio.com';
-    // Match the single-label hostname format in spaces.js. The server decides availability.
-    const validSlug = value => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(value);
-
-    function updateAddress() {
-      const slug = space.value.trim().toLowerCase();
-      hint.hidden = !!slug && !validSlug(slug);
-      hint.querySelector('bdi').textContent = domain(validSlug(slug) ? slug : 'space');
+    // New requests use a stricter format than existing workspace sign-in URLs.
+    const reserved = new Set(['www', 'app', 'api', 'auth', 'n8n', 'keycloak', 'master', 'db']);
+    const validSlug = value => /^[a-zA-Z]{1,20}$/.test(value);
+    function slugIssue(value) {
+      if (!value) return 'required_space';
+      if (reserved.has(value.toLowerCase())) return 'unavailable';
+      return validSlug(value) ? '' : 'invalid_space';
     }
+    function updateAddress() {
+      const slug = space.value.trim();
+      hint.hidden = !!slug && !!slugIssue(slug);
+      hint.querySelector('bdi').textContent = domain(validSlug(slug) ? slug.toLowerCase() : 'space');
+    }
+    // A long paste must never silently request a different, truncated hostname.
+    space.addEventListener('paste', event => {
+      const pasted = event.clipboardData?.getData('text');
+      if (!pasted) return;
+      const next = space.value.slice(0, space.selectionStart) + pasted.trim() + space.value.slice(space.selectionEnd);
+      event.preventDefault();
+      space.value = next;
+      space.dispatchEvent(new Event('input', {bubbles:true}));
+    });
+
+    const numbers = window.libphonenumber;
+    const country = document.getElementById('sr-country');
+    const dial = form.querySelector('.sr-dial');
+    const flag = form.querySelector('.sr-flag');
+    const flagFor = iso => String.fromCodePoint(...[...iso].map(c => 127397 + c.charCodeAt(0)));
+    const exampleFor = iso => numbers.getExampleNumber(iso, window.SotiioPhoneExamples);
+    const localPart = parsed => parsed.formatInternational().slice(parsed.countryCallingCode.length + 1).trim();
+    function displayCountry() {
+      if (!numbers || !country.value) return;
+      const iso = country.value;
+      const example = exampleFor(iso);
+      dial.textContent = '+' + numbers.getCountryCallingCode(iso);
+      flag.textContent = flagFor(iso);
+      phone.placeholder = example ? localPart(example) : t('phone_number');
+    }
+    function setupCountries() {
+      if (!numbers) {
+        country.parentElement.hidden = true;
+        phone.placeholder = t('phone_number');
+        return;
+      }
+      const locale = lang();
+      const names = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames([locale], {type:'region'}) : null;
+      const initial = locale === 'ru' ? 'RU' : 'US';
+      if (!country.options.length) {
+        const list = numbers.getCountries().map(iso => ({
+          iso, name: names?.of(iso) || iso, code: numbers.getCountryCallingCode(iso)
+        })).sort((a,b) => a.name.localeCompare(b.name, locale));
+        for (const {iso,name,code} of list) {
+          country.add(new Option(name + ' (+' + code + ')', iso, iso === initial, iso === initial));
+        }
+      }
+      displayCountry();
+    }
+
+    function parsePhone() {
+      const raw = phone.value.trim();
+      if (!numbers || !raw || raw.length > 48 || !/^\+?[\d ().-]+$/.test(raw)) return;
+      const value = raw.replace(/^00/, '+');
+      const parsed = numbers.parsePhoneNumberFromString(value, {defaultCountry:country.value, extract:false});
+      if (!parsed || !parsed.isValid() || !parsed.country || !/^\+[1-9]\d{1,14}$/.test(parsed.number)) return;
+      if (!value.startsWith('+') && parsed.countryCallingCode !== numbers.getCountryCallingCode(country.value)) return;
+      return parsed;
+    }
+    function formatPhone() {
+      const parsed = parsePhone();
+      if (!parsed) return;
+      if (parsed.country !== country.value) {
+        country.value = parsed.country;
+        displayCountry();
+      }
+      phone.value = localPart(parsed);
+    }
+    country.addEventListener('change', () => {
+      displayCountry();
+      problem.textContent = '';
+      showError(phone, check(phone));
+      if (!phone.hasAttribute('aria-invalid')) formatPhone();
+    });
+    phone.addEventListener('input', event => {
+      // Switch the dial code when a full international number is pasted or autofilled.
+      if (/^(?:\+|00)/.test(phone.value.trim()) && event.inputType !== 'insertText') formatPhone();
+    });
+    phone.addEventListener('blur', formatPhone);
+
     function showError(input, key) {
       const error = document.getElementById(input.id + '-error');
       error.textContent = key ? t(key) : '';
@@ -77,17 +160,23 @@
     }
     function check(input) {
       const value = input.value.trim();
-      if (input === space && !value) return 'required_space';
-      if (input === space && !validSlug(value.toLowerCase())) return 'invalid_space';
+      if (input === space) return slugIssue(value);
       if (input === person && !value) return 'invalid_name';
-      if (input === email && (!value || !email.validity.valid || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value))) return 'invalid_email';
-      if (input === phone && value && (!/^\+?[\d\s().-]+$/.test(value) || !/^\d{6,15}$/.test(value.replace(/\D/g, '')))) return 'invalid_phone';
+      if (input === person && value.length > 200) return 'name_length';
+      if (input === email) {
+        const local = value.split('@')[0];
+        if (!email.validity.valid || value.length > 254 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)
+            || local.startsWith('.') || local.endsWith('.') || local.includes('..')) return 'invalid_email';
+      }
+      if (input === phone && value && !numbers) return 'phone_unavailable';
+      if (input === phone && value && !parsePhone()) return 'invalid_phone';
       return '';
     }
     inputs.forEach(input => {
       input.addEventListener('input', () => {
         problem.textContent = '';
-        showError(input, '');
+        const liveCheck = input === space || input.hasAttribute('aria-invalid');
+        showError(input, liveCheck && input.value.trim() ? check(input) : '');
         if (input === space) updateAddress();
       });
       input.addEventListener('blur', () => {
@@ -124,7 +213,9 @@
       const code = String(data?.code || data?.error || '').toLowerCase();
       if (status === 409 || ['space_taken', 'space_name_taken', 'space_exists'].includes(code)) {
         showError(space, 'taken');
-      } else if (['invalid_space_name', 'reserved_space', 'invalid_space'].includes(code)) {
+      } else if (code === 'invalid_space_name') {
+        showError(space, 'invalid_space');
+      } else if (['reserved_space', 'invalid_space'].includes(code)) {
         showError(space, 'unavailable');
       } else if (code === 'invalid_name') showError(person, code);
       else if (code === 'invalid_email') showError(email, code);
@@ -139,7 +230,7 @@
       if (fields.disabled || form.hidden) return;
       problem.textContent = '';
       for (const input of inputs) input.value = input.value.trim();
-      space.value = space.value.toLowerCase();
+      if (validSlug(space.value)) space.value = space.value.toLowerCase();
       updateAddress();
       for (const input of inputs) showError(input, check(input));
       const firstInvalid = form.querySelector('[aria-invalid=true]');
@@ -147,6 +238,7 @@
 
       // Same form encoding and explicit acceptance as the other n8n public forms.
       const body = new URLSearchParams(new FormData(form));
+      body.set('phone', phone.value ? parsePhone().number : '');
       body.set('lang', lang());
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 15000);
@@ -172,6 +264,7 @@
 
     trigger.addEventListener('click', () => {
       if (dialog.open) return;
+      setupCountries();
       updateAddress();
       dialog.showModal();
       dialog.scrollTop = 0;

@@ -282,7 +282,7 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
   </style>
   <!-- SOTIIO HERO SOURCES END -->
 <link rel="stylesheet" href="user_stories.css?v=20261211_nav_hover">
-<link rel="stylesheet" href="team_spaces.css?v=e197b21379">
+<link rel="stylesheet" href="team_spaces.css?v=8d5bbf78b5">
 <link href="knowledge_videos.css?v=9affe732d4" rel="stylesheet"/>
 </head>
  <body>
@@ -737,27 +737,35 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
      <div class="sr-field">
       <label for="sr-space" data-i18n="landing.space_request.space">Название пространства</label>
       <div class="sr-address">
-       <input id="sr-space" name="space_name" type="text" placeholder="space" dir="ltr" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" required aria-describedby="sr-address-info sr-space-error">
+       <input id="sr-space" maxlength="20" pattern="[A-Za-z]{1,20}" name="space_name" type="text" placeholder="space" dir="ltr" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" required aria-describedby="sr-address-info sr-space-error">
        <span dir="ltr" aria-hidden="true">.sotiio.com</span>
       </div>
       <p class="sr-note" id="sr-address-info"><span data-i18n="landing.space_request.address">Адрес для входа команды</span> — <bdi dir="ltr">space.sotiio.com</bdi></p>
-      <p class="sr-error" id="sr-space-error"></p>
+      <p class="sr-error" id="sr-space-error" aria-live="polite"></p>
      </div>
      <div class="sr-field">
       <label for="sr-name" data-i18n="landing.space_request.name">Ваше имя</label>
-      <input id="sr-name" name="name" autocomplete="name" type="text" required aria-describedby="sr-name-error" placeholder="Как к вам обращаться?" data-i18n-placeholder="landing.space_request.name_hint">
+      <input id="sr-name" maxlength="200" name="name" autocomplete="name" type="text" required aria-describedby="sr-name-error" placeholder="Как к вам обращаться?" data-i18n-placeholder="landing.space_request.name_hint">
       <p class="sr-error" id="sr-name-error"></p>
      </div>
      <div class="sr-field">
       <label for="sr-email" data-i18n="landing.space_request.email">Электронная почта</label>
-      <input id="sr-email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" required placeholder="name@company.com" aria-describedby="sr-email-info sr-email-error">
+      <input id="sr-email" maxlength="254" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" required placeholder="name@company.com" aria-describedby="sr-email-info sr-email-error">
       <p class="sr-note" id="sr-email-info" data-i18n="landing.space_request.email_hint">Сюда отправим данные для входа администратора и напишем, если возникнут вопросы.</p>
       <p class="sr-error" id="sr-email-error"></p>
      </div>
      <div class="sr-field">
       <label for="sr-phone"><span data-i18n="landing.space_request.phone">Телефон</span> <span class="sr-optional" data-i18n="landing.space_request.optional">необязательно</span></label>
-      <input id="sr-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (000) 000-00-00" data-i18n-placeholder="landing.space_request.phone_hint" aria-describedby="sr-phone-error">
-      <p class="sr-error" id="sr-phone-error"></p>
+      <div class="sr-phone">
+       <div class="sr-code">
+        <span aria-hidden="true" class="sr-flag"></span>
+        <span aria-hidden="true" class="sr-dial" dir="ltr"></span>
+        <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>
+        <select id="sr-country" aria-label="Страна и телефонный код" data-i18n-aria-label="landing.space_request.country" autocomplete="tel-country-code"></select>
+       </div>
+       <input id="sr-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" dir="ltr" aria-describedby="sr-phone-error">
+      </div>
+      <p class="sr-error" id="sr-phone-error" aria-live="polite"></p>
      </div>
      <p class="sr-error sr-problem" role="alert" tabindex="-1"></p>
      <button class="sr-action" type="submit">
@@ -859,7 +867,8 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
   </script>
   <script src="user_stories_i18n.js?v=20261210_user_stories_final"></script>
   <script src="team_spaces_i18n.js?v=20261211_scenarios"></script>
-  <script src="space_request.js?v=506201020d"></script>
+  <script defer src="phone_numbers.js?v=592fe9d8bb"></script>
+  <script src="space_request.js?v=bdc086db42"></script>
    <script src="i18n_landing.js?v=20261206-2">
   </script>
   <script src="spaces.js?v=20261128-2">

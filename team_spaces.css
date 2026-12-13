@@ -319,3 +319,55 @@ html:has(#team-dialog[open]) { overflow: hidden; }
   #team-dialog .sr-heading { min-height: 60px; }
   #team-dialog h2 { font-size: 19px; }
 }
+
+#team-dialog .sr-phone {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 11px;
+  border: 1px solid #d5d9e3;
+  transition: box-shadow .15s, border-color .15s;
+}
+#team-dialog .sr-phone:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px #ff6a3c20;
+}
+#team-dialog .sr-phone:has([aria-invalid=true]) {
+  border-color: #c34345;
+  box-shadow: 0 0 0 3px #de5e611c;
+}
+#team-dialog .sr-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  flex: none;
+  background: var(--paper);
+  border-right: 1px solid #e4e6ed;
+  position: relative;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#team-dialog .sr-code:hover, #team-dialog .sr-code:focus-within { background: #e9ebf5; }
+#team-dialog .sr-flag { font-size: 19px; line-height: 1; }
+#team-dialog .sr-code svg { width: 14px; height: 14px; stroke: #596376; stroke-width: 1.8; fill: none; }
+#team-dialog .sr-code select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font: inherit;
+  opacity: 0;
+  cursor: pointer;
+}
+#team-dialog .sr-phone input { height: 44px; background: transparent; border: 0; border-radius: 0; padding-inline: 12px; }
+@media (max-width: 400px) {
+  #team-dialog .sr-code { gap: 4px; padding-inline: 8px; }
+  #team-dialog .sr-phone input { padding-inline: 8px; }
+}
+@media (max-width: 350px) {
+  #team-dialog .sr-flag { display: none; }
+}
