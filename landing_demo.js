@@ -11,9 +11,15 @@ function initializeGuestViewer() {
   const siteLink = document.getElementById('guest-viewer-site');
   if (!section || !mount || !placeholder) return;
 
+  // Use the language already resolved by i18n_landing.js. The section remains
+  // the original, standalone demo unless the page specifies a localised map.
+  const language = window.SotiioLandingI18n?.lang || document.documentElement.lang;
+  const alternative = /^en/i.test(language) && section.querySelector('template[data-demo-lang="en"]');
+  const profile = alternative?.dataset?.demoMapId ? alternative.dataset : section.dataset;
+
   // The guest demo uses the app realm, including on space landing pages.
   const viewerAddress = new URL('https://app.sotiio.com/viewer.html');
-  viewerAddress.searchParams.set('map_id', section.dataset.demoMapId || '');
+  viewerAddress.searchParams.set('map_id', profile.demoMapId || '');
   const VIEWER_URL = viewerAddress.href;
   // Масштаб только встроенного iframe; viewer.html и pixi.html не меняются.
   // Здесь можно настроить оба варианта или отключить автоопределение.
@@ -93,7 +99,9 @@ function initializeGuestViewer() {
     const en = /^en/i.test(window.SotiioLandingI18n?.lang || document.documentElement.lang || '');
     const takeOver = !manualRequested && data?.state === 'running';
     controls.hidden = !VIEWER_DEMO || state === 'error';
-    controls.dataset.state = data?.state || 'waiting';
+    const nextState = data?.state || 'waiting';
+    if (profile.demoMinHeight && nextState !== controls.dataset.state) scheduleDemoLayout();
+    controls.dataset.state = nextState;
     controls.dataset.action = takeOver ? 'try' : 'replay';
     tourCaption.hidden = !takeOver;
     tourLabel.textContent = takeOver ? t('landing.demo.live.try_yourself', en ? 'Try it yourself' : 'Попробовать самому') :
@@ -110,8 +118,17 @@ function initializeGuestViewer() {
   function sizeViewerFrame(frame = demoFrame) {
     if (!frame) return;
     // Explicit unscaled dimensions keep the iframe viewport identical across browsers.
-    const width = Math.max(1, mount.clientWidth / viewerScale) + 'px';
-    const height = Math.max(1, mount.clientHeight / viewerScale) + 'px';
+    let scale = viewerScale;
+    // The player substitutes another link if its target is outside the frame.
+    // Fit only tours that request a minimum viewport. Manual use keeps the usual scale.
+    if (profile.demoMinWidth && profile.demoMinHeight && mount.clientWidth && mount.clientHeight) {
+      if (!manualRequested && ['waiting', 'running'].includes(controls.dataset.state)) {
+        scale = Math.min(scale, mount.clientWidth / profile.demoMinWidth, mount.clientHeight / profile.demoMinHeight);
+      }
+      frame.style.setProperty('--viewer-scale', String(scale));
+    }
+    const width = Math.max(1, mount.clientWidth / scale) + 'px';
+    const height = Math.max(1, mount.clientHeight / scale) + 'px';
     if (frame.style.width !== width) frame.style.width = width;
     if (frame.style.height !== height) frame.style.height = height;
   }
@@ -278,10 +295,10 @@ function initializeGuestViewer() {
     const viewerUrl = new URL(VIEWER_URL);
     if (VIEWER_DEMO) {
       viewerUrl.searchParams.set('landing_demo', '1');
-      if (section.dataset.demoNodeId) viewerUrl.searchParams.set('demo_node', section.dataset.demoNodeId);
-      if (section.dataset.demoRelationId) viewerUrl.searchParams.set('demo_relation', section.dataset.demoRelationId);
-      if (section.dataset.demoSearchNames) viewerUrl.searchParams.set('demo_search_names', section.dataset.demoSearchNames);
-      if (section.dataset.demoSearchMeta) viewerUrl.searchParams.set('demo_search_meta', section.dataset.demoSearchMeta);
+      if (profile.demoNodeId) viewerUrl.searchParams.set('demo_node', profile.demoNodeId);
+      if (profile.demoRelationId) viewerUrl.searchParams.set('demo_relation', profile.demoRelationId);
+      if (profile.demoSearchNames) viewerUrl.searchParams.set('demo_search_names', profile.demoSearchNames);
+      if (profile.demoSearchMeta) viewerUrl.searchParams.set('demo_search_meta', profile.demoSearchMeta);
     }
     frame.src = viewerUrl.href;
     demoFrame = frame;
