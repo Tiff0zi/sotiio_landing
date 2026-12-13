@@ -160,3 +160,83 @@
   .knowledge-video-card h3 { min-height: 0; margin-bottom: 18px; font-size: 1.3125rem; }
   .knowledge-video-caption { min-height: 0; margin-top: 18px; }
 }
+
+/* Why SOTIIO */
+.knowledge-section{
+  --gutter-film:23px; --why-ink:#1a2432; --why-copy:#505c6c;
+  isolation:isolate;position:relative;scroll-margin-top:0;border:0;
+  padding-block:clamp(44px,4.6vw,76px) clamp(48px,5vw,84px);
+  margin:clamp(30px,4.5vw,64px) 0 clamp(40px,4.5vw,68px);
+  color:var(--why-ink);background:#fff;
+}
+.knowledge-section .why-head{text-align:center;position:relative;margin:0 auto clamp(30px,3.3vw,54px)}
+.why-head .knowledge-section-title{
+  margin:0;font-size:clamp(2.125rem,3.75vw,3.45rem);font-weight:590;
+  line-height:1.09;letter-spacing:-.047em;text-wrap:balance;
+}
+.why-title{display:flex;align-items:center;gap:12px;min-width:0}
+.why-symbol{display:grid;flex:none;place-items:center;color:var(--tone)}
+.why-symbol svg{width:30px;height:30px;stroke-width:1.75}
+.knowledge-section .knowledge-video-card h3{
+ display:block;min-height:0;margin:0;color:var(--why-ink);
+ font-size:clamp(1.125rem,1.64vw,1.44rem);
+ line-height:1.21;font-weight:590;letter-spacing:-.036em;text-wrap:balance
+}
+.knowledge-section .knowledge-video-body{border:1px solid transparent;background:transparent;min-height:0;padding-bottom:0}
+.knowledge-section .knowledge-video-caption{
+ font-size:1rem;letter-spacing:-.012em;line-height:1.48;font-weight:400;
+ color:var(--why-copy);text-wrap:pretty;margin:18px 0 0;min-height:0;
+}
+@media(min-width:761px){
+ .knowledge-videos{grid-template-rows:auto 1fr}
+ .knowledge-video-card{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0}
+}
+.knowledge-section{
+ background:#fff;--why-gap:clamp(35px,3.6vw,55px);--upper-height:59%;
+ --horizon:linear-gradient(106deg,#42647d 0%,#485671 48%,#67668d 100%);
+}
+.knowledge-section:before{
+ content:"";position:absolute;inset:0 0 auto;height:var(--upper-height);background:var(--horizon);z-index:-2
+}
+.knowledge-section:after{
+ content:"";position:absolute;inset:0 0 auto;height:var(--upper-height);z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 5% 112%,#64c1b84d,transparent 60%),radial-gradient(ellipse at 100% 0%,#d9927220,transparent 55%)
+}
+.why-head{color:white;margin-bottom:var(--why-gap)}
+.why-title{justify-content:center;gap:10px;text-align:center}
+.why-symbol{color:#fff}
+.why-symbol svg{width:27px;height:27px}
+.knowledge-video-card:not(:last-of-type) .why-symbol svg *{fill:none}
+.knowledge-section .knowledge-video-card h3{color:white;font-weight:525;font-size:clamp(1.125rem,1.45vw,1.375rem)}
+.knowledge-video-body{position:relative;padding-top:20px;isolation:isolate}
+.knowledge-video-body::before{
+ content:"";z-index:-1;position:absolute;inset:20px calc(var(--gutter-film) - 1px) auto;
+ aspect-ratio:16/9;border-radius:12px;box-shadow:0 0 0 6px #ffffff47,0 13px 30px -10px #14233e36,0 2px 6px #14233e12
+}
+.knowledge-section .knowledge-video-caption{margin:29px -6px 0;text-align:center;text-wrap:balance}
+@media(max-width:1050px){
+ .knowledge-section{--gutter-film:19px}
+ .why-title{gap:7px}
+}
+@media(min-width:761px) and (max-width:945px){
+ .knowledge-section .why-title{padding-inline:10px}
+ .why-title{text-align:center}
+ .why-symbol{display:none}
+ .knowledge-section .knowledge-video-caption{font-size:1rem}
+}
+@media(max-width:760px){
+ .knowledge-section{--gutter-film:21px;padding-block:36px 40px;margin:32px 0 38px}
+ .knowledge-section .why-head{margin-bottom:34px}
+ .why-head .knowledge-section-title{font-size:clamp(1.875rem,7vw,2.375rem);line-height:1.12}
+ .knowledge-section .knowledge-video-card h3{font-size:1.25rem}
+ .knowledge-section .knowledge-video-caption{margin-top:16px}
+ .knowledge-section{--upper-height:100%;background:#52617e}
+ .knowledge-videos{gap:40px}
+ .knowledge-section .knowledge-video-caption{color:white;margin-top:21px}
+ .why-title{padding:0 8px}
+ .knowledge-video-body{padding-top:16px}
+ .knowledge-video-body::before{top:16px}
+}
+
+.knowledge-section .why-head{max-width:23em;font-size:clamp(2.125rem,3.75vw,3.45rem)}
+.knowledge-section .knowledge-video-caption{overflow-wrap:normal}

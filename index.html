@@ -283,7 +283,7 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
   <!-- SOTIIO HERO SOURCES END -->
 <link rel="stylesheet" href="user_stories.css?v=20261211_nav_hover">
 <link rel="stylesheet" href="team_spaces.css?v=20261211_anchors">
-<link href="knowledge_videos.css?v=20261213_titles" rel="stylesheet"/>
+<link href="knowledge_videos.css?v=b361cb39a7" rel="stylesheet"/>
 </head>
  <body>
   <svg aria-hidden="true" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
@@ -424,10 +424,10 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
    </section>
    <section class="knowledge-section" id="knowledge-videos" aria-labelledby="knowledge-videos-title">
     <div class="section-wrap">
-     <h2 class="knowledge-section-title" id="knowledge-videos-title" data-i18n="landing.knowledge_videos.section">Почему SOTIIO?</h2>
+     <div class="why-head"><h2 class="knowledge-section-title" id="knowledge-videos-title" data-i18n="landing.knowledge_videos.headline">Как разобраться в деталях, не теряя общей картины?</h2></div>
      <div class="knowledge-videos">
     <article class="knowledge-video-card">
-     <h3 id="knowledge-ordinary-title" data-i18n="landing.knowledge_videos.ordinary">Работа со знаниями</h3>
+     <div class="why-title"><span class="why-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M11 7h15l6 6v19H11z" fill="#f4f8fc"/><path d="M25 7v7h7m-16 5h11m-11 5h9" /><path d="M7 12v24h19"/></svg></span><h3 id="knowledge-ordinary-title" data-i18n="landing.knowledge_videos.ordinary">Блуждание в лабиринте знаний</h3></div>
      <div class="knowledge-video-body">
      <div class="knowledge-video-frame">
       <video data-knowledge-video data-src="assets/knowledge-videos/ordinary.mp4" data-mobile-src="assets/knowledge-videos/ordinary-mobile.mp4" poster="assets/knowledge-videos/ordinary.jpg" width="1280" height="720" preload="none" muted loop playsinline aria-labelledby="knowledge-ordinary-title" aria-describedby="knowledge-ordinary-caption"></video>
@@ -436,11 +436,11 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
        <svg class="knowledge-video-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
       </button>
      </div>
-     <p class="knowledge-video-caption" id="knowledge-ordinary-caption" data-i18n="landing.knowledge_videos.ordinary_caption">Бесконечный серфинг в лабиринте знаний</p>
+     <p class="knowledge-video-caption" id="knowledge-ordinary-caption" data-i18n="landing.knowledge_videos.ordinary_caption">Так выглядит обычная работа со знаниями или изучение любой предметной области — множество материалов, в которых легко заблудиться и потеряться.</p>
      </div>
     </article>
     <article class="knowledge-video-card">
-     <h3 id="knowledge-mindmap-title" data-i18n="landing.knowledge_videos.mindmap">Работа с картами</h3>
+     <div class="why-title"><span class="why-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M16 20h1c5 0 0-11 6-11h2M17 20c5 0 0 11 6 11h2"/><rect x="3" y="15" width="13" height="10" rx="2" fill="#f0eff7"/><rect x="25" y="5" width="12" height="8" rx="2"/><rect x="25" y="27" width="12" height="8" rx="2"/></svg></span><h3 id="knowledge-mindmap-title" data-i18n="landing.knowledge_videos.mindmap">Бесконечный скроллинг карты</h3></div>
      <div class="knowledge-video-body">
      <div class="knowledge-video-frame">
       <video data-knowledge-video data-src="assets/knowledge-videos/mindmap.mp4?v=20261213_clean" data-mobile-src="assets/knowledge-videos/mindmap-mobile.mp4?v=20261213_clean" poster="assets/knowledge-videos/mindmap.jpg" width="1280" height="720" preload="none" muted loop playsinline aria-labelledby="knowledge-mindmap-title" aria-describedby="knowledge-mindmap-caption"></video>
@@ -449,11 +449,11 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
        <svg class="knowledge-video-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
       </button>
      </div>
-     <p class="knowledge-video-caption" id="knowledge-mindmap-caption" data-i18n="landing.knowledge_videos.mindmap_caption">Видишь связи, но за деталями приходится идти в другое место</p>
+     <p class="knowledge-video-caption" id="knowledge-mindmap-caption" data-i18n="landing.knowledge_videos.mindmap_caption">Работа с интеллектуальными картами при большом массиве информации превращается в поиск «иголки в стоге сена» без возможности обратиться к самим знаниям.</p>
      </div>
     </article>
     <article class="knowledge-video-card knowledge-video-card--sotiio">
-     <h3 id="knowledge-sotiio-title" data-i18n="landing.knowledge_videos.sotiio">Sotiio = Знания + Карта</h3>
+     <div class="why-title"><span class="why-symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#i-brand"/></svg></span><h3 id="knowledge-sotiio-title" data-i18n="landing.knowledge_videos.sotiio">SOTIIO — карта и база знаний</h3></div>
      <div class="knowledge-video-body">
      <div class="knowledge-video-frame">
       <video data-knowledge-video data-src="assets/knowledge-videos/sotiio.mp4" data-mobile-src="assets/knowledge-videos/sotiio-mobile.mp4" poster="assets/knowledge-videos/sotiio.jpg" width="1280" height="720" preload="none" muted loop playsinline aria-labelledby="knowledge-sotiio-title" aria-describedby="knowledge-sotiio-caption"></video>
@@ -462,7 +462,7 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
        <svg class="knowledge-video-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
       </button>
      </div>
-     <p class="knowledge-video-caption" id="knowledge-sotiio-caption" data-i18n="landing.knowledge_videos.sotiio_caption">Вся область знаний перед глазами. Содержание — внутри каждого элемента</p>
+     <p class="knowledge-video-caption" id="knowledge-sotiio-caption" data-i18n="landing.knowledge_videos.sotiio_caption">SOTIIO объединяет работу со знаниями и даёт компактную визуальную карту, чтобы не потеряться в большом объёме данных и держать всё перед глазами.</p>
      </div>
     </article>
      </div>
@@ -1020,6 +1020,6 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
 <script src="user_stories.js?v=20261210_user_stories_final"></script>
 
 
-<script src="knowledge_videos.js?v=20261213_why"></script>
+<script src="knowledge_videos.js?v=2654aaef0b"></script>
 </body>
 </html>

@@ -2,13 +2,14 @@
   'use strict';
 
   const copy = [
+    ["headline", "Как разобраться в деталях, не теряя общей картины?", "How do you explore the details without losing the big picture?"],
     ['section', 'Почему SOTIIO?', 'Why SOTIIO?'],
-    ['ordinary', 'Работа со знаниями', 'Working with knowledge'],
-    ['ordinary_caption', 'Бесконечный серфинг в лабиринте знаний', 'Endless browsing through a maze of knowledge'],
-    ['mindmap', 'Работа с картами', 'Working with maps'],
-    ['mindmap_caption', 'Видишь связи, но за деталями приходится идти в другое место', 'You can see the connections, but the details are somewhere else'],
-    ['sotiio', 'Sotiio = Знания + Карта', 'Sotiio = Knowledge + Map'],
-    ['sotiio_caption', 'Вся область знаний перед глазами. Содержание — внутри каждого элемента', 'See the whole field of knowledge. Explore the content inside each element'],
+    ["ordinary", "Блуждание в лабиринте знаний", "Lost in a maze of articles"],
+    ["ordinary_caption", "Так выглядит обычная работа со знаниями или изучение любой предметной области — множество материалов, в которых легко заблудиться и потеряться.", "Whether you’re working with what you know or exploring a new field, it’s easy to lose your way in a maze of articles, documents and links."],
+    ["mindmap", "Бесконечный скроллинг карты", "Endless scrolling across the map"],
+    ["mindmap_caption", "Работа с интеллектуальными картами при большом массиве информации превращается в поиск «иголки в стоге сена» без возможности обратиться к самим знаниям.", "On a large mind map, finding what you need is like looking for a needle in a haystack. Even when you find the right topic, the content is still out of reach."],
+    ["sotiio", "SOTIIO — карта и база знаний", "SOTIIO combines a map and a wiki"],
+    ["sotiio_caption", "SOTIIO объединяет работу со знаниями и даёт компактную визуальную карту, чтобы не потеряться в большом объёме данных и держать всё перед глазами.", "SOTIIO brings your knowledge together on a compact visual map. You can explore a wealth of information without losing sight of the big picture."],
     ['play', 'Воспроизвести видео', 'Play video'],
     ['pause', 'Приостановить видео', 'Pause video']
   ];
@@ -110,4 +111,25 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+// Keep the background boundary halfway down the row even when the title wraps.
+(function () {
+  const section = document.getElementById('knowledge-videos');
+  const first = section?.querySelector('.knowledge-video-frame');
+  if (!first) return;
+  function align() {
+    if (window.matchMedia('(max-width:760px)').matches) {
+      section.style.removeProperty('--upper-height');
+      return;
+    }
+    const frame = first.getBoundingClientRect();
+    const y = frame.top - section.getBoundingClientRect().top + frame.height * .53;
+    section.style.setProperty('--upper-height', Math.round(y) + 'px');
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(align).observe(section);
+  window.addEventListener('resize', align);
+  document.addEventListener('DOMContentLoaded', align);
+  document.fonts?.ready.then(align);
+  align();
 })();
