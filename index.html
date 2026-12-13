@@ -282,8 +282,8 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
   </style>
   <!-- SOTIIO HERO SOURCES END -->
 <link rel="stylesheet" href="user_stories.css?v=20261211_nav_hover">
-<link rel="stylesheet" href="team_spaces.css?v=20261211_anchors">
-<link href="knowledge_videos.css?v=c149527ad1" rel="stylesheet"/>
+<link rel="stylesheet" href="team_spaces.css?v=e197b21379">
+<link href="knowledge_videos.css?v=9affe732d4" rel="stylesheet"/>
 </head>
  <body>
   <svg aria-hidden="true" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
@@ -583,7 +583,7 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
       <p data-i18n="landing.team_plans.spaces.users.description" >Определяйте состав участников и управляйте их доступом.</p>
       <div class="space-benefit-foot"><span data-i18n="landing.team_plans.spaces.users.foot" >Участники и доступ</span><span aria-hidden="true" class="space-foot-dot"></span></div>
     </article></div>
-  <div class="workspace-action"><button type="button" class="workspace-create" disabled aria-disabled="true"><span data-i18n="landing.team_plans.spaces.create" >Создать пространство</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
+  <div class="workspace-action"><button type="button" class="workspace-create" aria-haspopup="dialog" aria-controls="team-dialog" disabled><span data-i18n="landing.team_plans.spaces.create" >Создать пространство</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
  </div>
 </section>
 <section class="individual-section" aria-labelledby="individual-title">
@@ -724,54 +724,65 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
     © 2027 SOTIIO
    </span>
   </footer>
-  <dialog id="team-dialog">
-   <button aria-label="Закрыть" class="dialog-close">
-    ×
+  <dialog id="team-dialog" aria-labelledby="space-request-title">
+   <button class="sr-close" type="button" aria-label="Закрыть" data-i18n-aria-label="landing.space_request.close">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
    </button>
-   <span class="dialog-icon">
-    <svg>
-     <use href="#i-team">
-     </use>
-    </svg>
-   </span>
-   <p class="eyebrow">
-    КОМАНДНОЕ ПРОСТРАНСТВО
-   </p>
-   <h2>
-    Своя территория знаний
-   </h2>
-   <p>
-    Пространство создаётся по запросу. Администратор приглашает участников и управляет их доступом, а материалы остаются внутри команды.
-   </p>
-   <ul class="check-list">
-    <li>
-     <svg>
-      <use href="#i-check">
-      </use>
+   <form id="space-request" method="post" action="https://n8n.sotiio.com/webhook/space_request" novalidate>
+    <div class="sr-heading">
+     <svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-brand"/></svg>
+     <h2 id="space-request-title" data-i18n="landing.space_request.title">Создать пространство</h2>
+    </div>
+    <fieldset>
+     <div class="sr-field">
+      <label for="sr-space" data-i18n="landing.space_request.space">Название пространства</label>
+      <div class="sr-address">
+       <input id="sr-space" name="space_name" type="text" placeholder="space" dir="ltr" spellcheck="false" autocapitalize="none" autocorrect="off" autocomplete="off" required aria-describedby="sr-address-info sr-space-error">
+       <span dir="ltr" aria-hidden="true">.sotiio.com</span>
+      </div>
+      <p class="sr-note" id="sr-address-info"><span data-i18n="landing.space_request.address">Адрес для входа команды</span> — <bdi dir="ltr">space.sotiio.com</bdi></p>
+      <p class="sr-error" id="sr-space-error"></p>
+     </div>
+     <div class="sr-field">
+      <label for="sr-name" data-i18n="landing.space_request.name">Ваше имя</label>
+      <input id="sr-name" name="name" autocomplete="name" type="text" required aria-describedby="sr-name-error" placeholder="Как к вам обращаться?" data-i18n-placeholder="landing.space_request.name_hint">
+      <p class="sr-error" id="sr-name-error"></p>
+     </div>
+     <div class="sr-field">
+      <label for="sr-email" data-i18n="landing.space_request.email">Электронная почта</label>
+      <input id="sr-email" name="email" type="email" autocomplete="email" spellcheck="false" autocapitalize="none" required placeholder="name@company.com" aria-describedby="sr-email-info sr-email-error">
+      <p class="sr-note" id="sr-email-info" data-i18n="landing.space_request.email_hint">Сюда отправим данные для входа администратора и напишем, если возникнут вопросы.</p>
+      <p class="sr-error" id="sr-email-error"></p>
+     </div>
+     <div class="sr-field">
+      <label for="sr-phone"><span data-i18n="landing.space_request.phone">Телефон</span> <span class="sr-optional" data-i18n="landing.space_request.optional">необязательно</span></label>
+      <input id="sr-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (000) 000-00-00" data-i18n-placeholder="landing.space_request.phone_hint" aria-describedby="sr-phone-error">
+      <p class="sr-error" id="sr-phone-error"></p>
+     </div>
+     <p class="sr-error sr-problem" role="alert" tabindex="-1"></p>
+     <button class="sr-action" type="submit">
+      <span data-i18n="landing.space_request.submit">Отправить запрос</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+     </button>
+    </fieldset>
+   </form>
+   <div id="sr-confirmation" hidden>
+    <div class="sr-letter" aria-hidden="true">
+     <svg viewBox="0 0 100 80">
+      <g transform="rotate(-8 48 41)" stroke-linejoin="round">
+       <rect x="10" y="16" width="72" height="50" rx="8" fill="#e1eaf2" stroke="#bfd1df"/>
+       <path d="M12 63 43 40q3-2 6 0l31 23q-2 3-6 3H18q-4 0-6-3Z" fill="#f3f6fa" stroke="#bfd1df"/>
+       <path d="M11 21q1-5 7-5h56q6 0 7 5L50 44q-4 3-8 0Z" fill="white" stroke="#bfd1df"/>
+      </g>
+      <circle cx="76" cy="55" r="17" stroke="white" stroke-width="3" fill="#5caf9d"/>
+      <path d="m69 55 5 5 9-10" stroke="white" stroke-width="3"/>
      </svg>
-     Изолированный контент
-    </li>
-    <li>
-     <svg>
-      <use href="#i-check">
-      </use>
-     </svg>
-     Права на чтение и редактирование
-    </li>
-    <li>
-     <svg>
-      <use href="#i-check">
-      </use>
-     </svg>
-     Подключение собственных ИИ через MCP
-    </li>
-   </ul>
-   <p class="fine-print">
-    Уже участвуете в пространстве? Откройте его адрес и войдите с учётной записью, которую предоставил администратор.
-   </p>
-   <button class="button button-dark dialog-dismiss">
-    Понятно
-   </button>
+    </div>
+    <h2 tabindex="-1" id="sr-success-title" aria-describedby="sr-success-detail sr-contact" data-i18n="landing.space_request.accepted">Запрос принят</h2>
+    <p id="sr-success-detail"></p>
+    <p id="sr-contact"></p>
+    <button class="sr-action" type="button" data-i18n="landing.space_request.done">Готово</button>
+   </div>
   </dialog>
   <dialog aria-labelledby="authDialogTitle" id="modal">
    <div class="dialog" role="document">
@@ -848,6 +859,7 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
   </script>
   <script src="user_stories_i18n.js?v=20261210_user_stories_final"></script>
   <script src="team_spaces_i18n.js?v=20261211_scenarios"></script>
+  <script src="space_request.js?v=506201020d"></script>
    <script src="i18n_landing.js?v=20261206-2">
   </script>
   <script src="spaces.js?v=20261128-2">
@@ -1005,14 +1017,6 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
       if (!question.open) return;
       questions.forEach(other => { if (other !== question) other.open = false; });
     }));
-    const dialog = document.getElementById('team-dialog');
-    if (!dialog) return;
-    document.querySelectorAll('[data-open-dialog]').forEach(button => button.addEventListener('click', () => dialog.showModal()));
-    dialog.querySelectorAll('.dialog-close,.dialog-dismiss').forEach(button => button.addEventListener('click', () => dialog.close()));
-    dialog.addEventListener('click', event => {
-      const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-    });
   })();
   </script>
   <script src="landing_demo.js?v=20261210_contour"></script>
