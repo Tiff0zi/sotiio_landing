@@ -4,8 +4,8 @@
   --upper-height: 59%;
   position: relative;
   isolation: isolate;
-  margin: clamp(30px, 4.5vw, 64px) 0 clamp(40px, 4.5vw, 68px);
-  padding-block: clamp(72px, 6.1vw, 94px) clamp(48px, 5vw, 84px);
+  margin: clamp(30px, 4.5vw, 64px) 0 clamp(16px, 2.4svh, 32px);
+  padding-block: clamp(68px, 8.8svh, 94px) clamp(26px, 3.8svh, 48px);
   background: #fff;
   color: #fff;
   text-align: center;
@@ -30,7 +30,7 @@
 .knowledge-section .why-enter {
   position: absolute;
   z-index: 1;
-  top: -1px;
+  top: 0;
   left: 50%;
   transform: translateX(-50%);
   display: block;
@@ -42,9 +42,10 @@
 .why-enter::before {
   content: "";
   position: absolute;
-  inset: 0;
+  /* Extend the light fill above the cutout at fractional browser zoom. */
+  inset: -2px 0 0;
   background: var(--paper,#f4f5fb);
-  clip-path: path('M0 0C40 0 50 40 96 40S152 0 192 0Z');
+  clip-path: path('M0 0V2C40 2 50 42 96 42S152 2 192 2V0Z');
 }
 .why-enter::after {
   content: "";
@@ -64,7 +65,18 @@
   .why-enter:hover::after {color:var(--orange);transform:translateY(3px) rotate(45deg);}
 }
 
-.why-head { margin-bottom: clamp(30px, 3.3vw, 54px); }
+/* The sticky header and the inset share one uninterrupted surface. */
+.site-header:has(.nav-why[aria-current="location"]) {
+  background-color: var(--paper, #f4f5fb);
+  border-bottom-color: transparent;
+}
+
+@media (min-width: 1051px) {
+  /* Compensate for the extra inset used by the demo anchor. */
+  .knowledge-section { scroll-margin-top: -12px; }
+}
+
+.why-head { margin-bottom: clamp(42px, 4.5vw, 72px); }
 
 .why-head .knowledge-section-title {
   max-width: 1100px;
@@ -163,16 +175,35 @@
   .why-symbol { display: none; }
 }
 
+/* Keep the start of the demo in view on shorter desktop windows. */
+@media (min-width: 1051px) and (max-height: 880px) {
+  .knowledge-section {
+    padding-block: clamp(62px, 14svh - 46px, 77px) clamp(20px, 12svh - 72px, 33px);
+    margin-bottom: clamp(14px, 6svh - 32px, 21px);
+  }
+  .why-head { margin-bottom: min(4.5vw, clamp(54px, 16svh - 69px, 72px)); }
+  .why-head .knowledge-section-title {
+    font-size: min(5.3vw, clamp(52px, 22svh - 117px, 70px));
+  }
+  .knowledge-video-caption { margin-top: clamp(20px, 8svh - 41px, 29px); }
+}
+
+@media (min-width: 1051px) and (max-height: 810px) {
+  .knowledge-video-caption { line-height: 1.55; }
+  .knowledge-video-body { padding-top: 17px; }
+  .knowledge-video-body::before { top: 17px; }
+}
+
 @media (max-width: 760px) {
   .knowledge-section {
     --upper-height: 100%;
     --gutter-film: 21px;
-    padding-block: 66px 40px;
-    margin: 32px 0 38px;
+    padding-block: 66px 34px;
+    margin: 32px 0 26px;
     background: #52617e;
   }
   .knowledge-section .section-wrap { width: calc(100% - 36px); }
-  .why-head { margin-bottom: 34px; }
+  .why-head { margin-bottom: 42px; }
   .why-head .knowledge-section-title { font-size: clamp(34px, 7vw, 48px); line-height: 1.12; }
   .knowledge-videos { grid-template-columns: 1fr; gap: 40px; }
   .why-title { padding: 0 8px; }
