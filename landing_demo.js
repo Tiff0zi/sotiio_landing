@@ -15,7 +15,8 @@ function initializeGuestViewer() {
   // the original, standalone demo unless the page specifies a localised map.
   const language = window.SotiioLandingI18n?.lang || document.documentElement.lang;
   const alternative = /^en/i.test(language) && section.querySelector('template[data-demo-lang="en"]');
-  const profile = alternative?.dataset?.demoMapId ? alternative.dataset : section.dataset;
+  const englishDemo = Boolean(alternative?.dataset?.demoMapId);
+  const profile = englishDemo ? alternative.dataset : section.dataset;
 
   // The guest demo uses the app realm, including on space landing pages.
   const viewerAddress = new URL('https://app.sotiio.com/viewer.html');
@@ -295,6 +296,7 @@ function initializeGuestViewer() {
     const viewerUrl = new URL(VIEWER_URL);
     if (VIEWER_DEMO) {
       viewerUrl.searchParams.set('landing_demo', '1');
+      if (englishDemo) viewerUrl.searchParams.set('demo_lang', 'en');
       if (profile.demoNodeId) viewerUrl.searchParams.set('demo_node', profile.demoNodeId);
       if (profile.demoRelationId) viewerUrl.searchParams.set('demo_relation', profile.demoRelationId);
       if (profile.demoSearchNames) viewerUrl.searchParams.set('demo_search_names', profile.demoSearchNames);
@@ -333,7 +335,9 @@ function initializeGuestViewer() {
       frame.addEventListener('error', fail, {once: true});
       if (signal.aborted) { abort(); return; }
       // Run guest preparation at the viewer origin, regardless of the landing hostname.
-      frame.src = new URL('viewer_demo_session.html', viewerAddress).href;
+      const sessionUrl = new URL('viewer_demo_session.html', viewerAddress);
+      if (englishDemo) sessionUrl.searchParams.set('demo_lang', 'en');
+      frame.src = sessionUrl.href;
       document.body.appendChild(frame);
     });
   }
