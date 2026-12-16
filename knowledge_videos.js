@@ -22,6 +22,54 @@
     })));
   }
 
+  // The native poster no longer covers a missing video surface after playback.
+  function keepPoster(video, wasPausedByUser) {
+    if (!video.poster) return;
+    const still = new Image();
+    still.alt = '';
+    still.className = 'knowledge-video-still';
+    still.src = video.poster;
+    video.before(still);
+
+    let frameId = null;
+    let startedAt = 0;
+    function cancelReveal() {
+      if (frameId !== null) video.cancelVideoFrameCallback(frameId);
+      frameId = null;
+      video.removeEventListener('timeupdate', onProgress);
+    }
+
+    function reveal() {
+      cancelReveal();
+      still.classList.remove('is-restoring');
+    }
+
+    function onProgress() {
+      // Fallback for missing frame callbacks. Ignore queued pause/seek events.
+      if (video.paused || video.seeking || video.readyState < 2) return;
+      if (Math.abs(video.currentTime - startedAt) >= 0.1) reveal();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) return;
+      cancelReveal();
+      if (!wasPausedByUser() && video.hasAttribute('src')) {
+        still.classList.add('is-restoring');
+      }
+    });
+
+    video.addEventListener('playing', () => {
+      if (document.hidden || video.paused || !still.classList.contains('is-restoring')) return;
+      cancelReveal();
+      startedAt = video.currentTime;
+      if (video.requestVideoFrameCallback) frameId = video.requestVideoFrameCallback(reveal);
+      video.addEventListener('timeupdate', onProgress);
+    });
+    video.addEventListener('pause', () => {
+      if (wasPausedByUser()) reveal();
+    });
+  }
+
   function init() {
     const section = document.getElementById('knowledge-videos');
     const navLink = document.querySelector('.nav-why');
@@ -44,6 +92,7 @@
       let userPaused = false;
       let explicitPlay = false;
       video.muted = true;
+      keepPoster(video, () => userPaused);
 
       function updateButton() {
         const key = video.paused ? 'play' : 'pause';
