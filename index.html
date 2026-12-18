@@ -1015,6 +1015,18 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
     if (password) password.value = '';
     if (returnFocus?.isConnected) returnFocus.focus();
   });
+
+  // A fresh visit from the Keycloak login theme only opens the existing dialog.
+  if (!corporate && ['sotiio.com', 'www.sotiio.com'].includes(location.hostname)) {
+    const openFromHash = () => {
+      if (location.hash !== '#sign-in') return;
+      history.replaceState(history.state, '', location.pathname + location.search);
+      void openModal();
+    };
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  }
+
   // Register synchronously so spaces.js can open auth_error during DOM ready.
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', ensureGeoRules, { once: true });
