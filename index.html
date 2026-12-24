@@ -989,9 +989,19 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
     tgWrap.replaceChildren(script);
   }
 
+  // spaces.js builds the space form on DOMContentLoaded, after translations load.
+  const spaceReady = corporate
+    ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }))
+    : null;
+
   async function openModal(event) {
+    const trigger = event?.currentTarget || document.activeElement;
+    if (corporate && !modal.querySelector('#corporateAuthForm')) {
+      await spaceReady;
+      if (modal.open || !modal.querySelector('#corporateAuthForm')) return;
+    }
     if (!modal.open) {
-      returnFocus = event?.currentTarget || document.activeElement;
+      returnFocus = trigger;
       previousOverflow = document.body.style.overflow;
       modal.showModal();
       document.body.style.overflow = 'hidden';
