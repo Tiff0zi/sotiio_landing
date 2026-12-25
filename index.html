@@ -178,6 +178,7 @@ body.is-corporate-space #modal .auth-geo-pending-notice, body.is-corporate-space
 button.text-link { padding:0; border:0; background:none; font:inherit; cursor:pointer; text-align:left; }
 button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline:1.5px solid rgba(255,106,60,.55); outline-offset:3px; }
 .button-outline { border-color:rgba(15,23,42,.10); }
+.button[data-open-auth][aria-busy="true"] { cursor:progress; opacity:.7; }
 .brand { font-size:1.5rem; font-weight:650; letter-spacing:.015em; gap:10px; }
 .brand-mark, .brand-mark svg { width:40px; height:40px; }
 .site-footer .brand { font-size:1.3125rem; }
@@ -281,6 +282,27 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
    @media(max-width:760px){.hero{padding-top:28px}.hero-sources-media{margin:12px 0 20px}.hero-note{font-size:.75rem}}
   </style>
   <!-- SOTIIO HERO SOURCES END -->
+  <script>
+   // The buttons can be clicked before the dictionaries and spaces.js load.
+   const bindLandingAuth = (() => {
+     let open, pending;
+     document.addEventListener('click', event => {
+       const button = event.target.closest?.('[data-open-auth]');
+       if (!button || pending) return;
+       if (open) return open(button);
+       pending = button;
+       button.setAttribute('aria-busy', 'true');
+     });
+     return handler => {
+       open = handler;
+       if (!pending) return;
+       const button = pending;
+       pending = null;
+       button.removeAttribute('aria-busy');
+       void open(button);
+     };
+   })();
+  </script>
 <link rel="stylesheet" href="user_stories.css?v=20261211_nav_hover">
 <link rel="stylesheet" href="team_spaces.css?v=8d5bbf78b5">
 <link href="knowledge_videos.css?v=ef41e10e3e" rel="stylesheet"/>
@@ -890,7 +912,10 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
   const modal = document.getElementById('modal');
   const tgWrap = document.getElementById('tgModalWrap');
   const authHint = document.getElementById('authHint');
-  const corporate = !!window.SotiioSpace?.slug;
+  // If spaces.js failed to load, never show public providers on a space subdomain.
+  const corporate = window.SotiioSpace
+    ? !!window.SotiioSpace.slug
+    : location.hostname.endsWith('.sotiio.com') && location.hostname !== 'www.sotiio.com';
   let returnFocus = null;
   let previousOverflow = '';
   let tgInitialized = false;
@@ -989,17 +1014,8 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
     tgWrap.replaceChildren(script);
   }
 
-  // spaces.js builds the space form on DOMContentLoaded, after translations load.
-  const spaceReady = corporate
-    ? new Promise(resolve => document.addEventListener('DOMContentLoaded', resolve, { once: true }))
-    : null;
-
-  async function openModal(event) {
-    const trigger = event?.currentTarget || document.activeElement;
-    if (corporate && !modal.querySelector('#corporateAuthForm')) {
-      await spaceReady;
-      if (modal.open || !modal.querySelector('#corporateAuthForm')) return;
-    }
+  async function openModal(trigger = document.activeElement) {
+    if (corporate && !modal.querySelector('#corporateAuthForm')) return;
     if (!modal.open) {
       returnFocus = trigger;
       previousOverflow = document.body.style.overflow;
@@ -1015,7 +1031,6 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
     if (modal.open) ensureTelegramWidget();
   }
 
-  document.querySelectorAll('[data-open-auth]').forEach(button => button.addEventListener('click', openModal));
   modal.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => modal.close()));
   modal.addEventListener('click', event => {
     if (event.target !== modal) return;
@@ -1040,7 +1055,13 @@ html{scroll-padding-top:var(--demo-safe-top,106px);scroll-padding-bottom:12px}
     openFromHash();
   }
 
-  // Register synchronously so spaces.js can open auth_error during DOM ready.
+  // spaces.js registers first and builds the form after translations are applied.
+  if (corporate && document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => bindLandingAuth(openModal), { once: true });
+  } else {
+    bindLandingAuth(openModal);
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', ensureGeoRules, { once: true });
   } else {
