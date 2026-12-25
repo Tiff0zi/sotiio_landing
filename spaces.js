@@ -181,7 +181,7 @@
       <form
         class="corporate-auth-form"
         id="corporateAuthForm"
-        action="https://n8n.sotiio.com/webhook/keycloak_auth"
+        action="/__auth/login"
         method="post"
         accept-charset="UTF-8"
         novalidate
@@ -209,12 +209,13 @@
             type="password"
             autocomplete="current-password"
             aria-labelledby="corporatePasswordLabel"
+            aria-describedby="corporateLoginStatus"
             required
           >
         </label>
 
         <button class="corporate-auth-submit" type="submit"></button>
-        <p class="corporate-auth-status" role="status" aria-live="polite"></p>
+        <p class="corporate-auth-status" id="corporateLoginStatus" role="status" aria-live="polite"></p>
         <button class="corporate-auth-link" id="corporateForgotPassword" type="button"></button>
       </form>
       <form class="corporate-auth-form" id="corporateRecoveryForm" hidden novalidate>
@@ -367,30 +368,67 @@
       return t("landing.spaces.error.generic", "Could not sign in. Try again.");
     }
 
-    form.addEventListener("submit", (event) => {
+    function setLoginBusy(busy) {
+      usernameInput.readOnly = passwordInput.readOnly = busy;
+      submitButton.disabled = forgotButton.disabled = busy;
+      submitButton.textContent = busy
+        ? t("landing.spaces.submitting", "Signing in…")
+        : t("landing.spaces.submit", "Sign in");
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submitButton.disabled) return;
       const username = usernameInput.value.trim();
       const password = passwordInput.value;
 
       if (!username || !password) {
-        event.preventDefault();
         status.textContent = t(
           "landing.spaces.error.required",
           "Enter your username and password."
         );
+        (username ? passwordInput : usernameInput).focus();
         return;
       }
 
       status.textContent = "";
-      submitButton.disabled = true;
-      submitButton.textContent = t("landing.spaces.submitting", "Signing in…");
+      setLoginBusy(true);
+      let invalidCredentials = false;
+      try {
+        const response = await fetch("/__auth/login", {
+          method: "POST",
+          mode: "same-origin",
+          credentials: "same-origin",
+          redirect: "error",
+          headers: { Accept: "application/json" },
+          body: new URLSearchParams({ realm: spaceSlug, username, password })
+        });
+        const result = await response.json();
+        if (response.ok && result?.ok === true) {
+          passwordInput.value = "";
+          window.location.replace("/");
+          return;
+        }
+        invalidCredentials = response.status === 401 && result?.error === "invalid_credentials";
+      } catch {
+        // Network errors and unexpected responses use the service message below.
+      }
+
+      setLoginBusy(false);
+      passwordInput.value = "";
+      if (form.closest("dialog")?.open) {
+        status.textContent = invalidCredentials
+          ? errorMessage(401, {})
+          : t("landing.spaces.error.unavailable", "The authentication service is temporarily unavailable.");
+        passwordInput.focus();
+      }
     });
 
-    // A native form navigation can be restored from Safari's back/forward cache.
+    form.closest("dialog")?.addEventListener("close", () => { status.textContent = ""; });
     window.addEventListener("pageshow", (event) => {
       if (!event.persisted) return;
       passwordInput.value = "";
-      submitButton.disabled = false;
-      submitButton.textContent = t("landing.spaces.submit", "Sign in");
+      setLoginBusy(false);
     });
 
     const authError = new URLSearchParams(window.location.search).get("auth_error");
